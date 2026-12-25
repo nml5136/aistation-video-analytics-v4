@@ -1,0 +1,8 @@
+# Only records observed steps. There is no control or safety interlock.
+nodes:
+  - {id: arrived, op: count, deps: [no_parking], at_least: 1}
+  - {id: staff_entered, op: count, deps: [process], at_least: 1}
+  - {id: departed, op: count, deps: [no_parking], at_least: 0, at_most: 0}
+  - {id: observed_order, op: sequence, deps: [arrived, staff_entered, departed], timeout_ms: 120000, departure_step: true, departure_hits: 2}
+bindings:
+  - {id: procedure, code: W01, source: gate, root: observed_order, mode: pulse, max_gap_ms: 300}

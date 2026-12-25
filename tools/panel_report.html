@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>AIStation · 工艺区仪表回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#132e41;font:16px/1.6 system-ui,"Noto Sans CJK SC",sans-serif}
+main{max-width:1140px;margin:auto;padding:38px 24px}header{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+header strong{color:#156d6d;letter-spacing:.1em;font-size:12px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(24px,3.1vw,34px);letter-spacing:.01em}
+small,.muted,footer,p,figcaption{color:#516674}header div:last-child{font-size:14px;color:#405d6e}
+.review,.card{background:white;border:1px solid #d3e0e4;border-radius:16px;overflow:hidden}
+.review{display:grid;grid-template-columns:repeat(4,1fr)}input{position:absolute;width:1px;height:1px;opacity:0}
+label{padding:15px 10px;text-align:center;cursor:pointer;background:#e5edef;border-bottom:3px solid #d3e0e4;font-weight:600}
+label span{margin-right:10px;font-family:monospace;font-size:15px}label:hover{background:#d9eeee}
+input:focus-visible+label{outline:3px solid #e69943;outline-offset:-5px}input:checked+label{background:#123d4b;color:white;border-color:#20ad93}
+section{grid-column:1/-1;display:none;grid-template-columns:1.25fr 1fr;gap:34px;padding:26px}
+@steps@
+img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid #e1e9ed}figcaption{font-size:13px;margin-top:8px}
+h2{font-size:23px;margin:4px 0 9px}p{min-height:74px;margin-bottom:8px}.row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e0e8ea;padding:13px 0;gap:4px}
+small{display:inline-block;font-size:12px;margin-left:4px}b{font-variant-numeric:tabular-nums;color:#155c6e}b.unknown{color:#965500}b.red{color:#b93536}b.green{color:#167253}
+.card{margin:20px 0;padding:21px 26px}.timeline{display:grid;align-items:center;grid-template-columns:82px repeat(20,minmax(0,1fr));gap:5px;margin:9px 0;font:13px/1.5 monospace}
+.timeline span{text-align:center;color:#627480}i{height:21px;background:#16768e;border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:16px}
+i.empty{background:#e9eef0}i.unknown{background:#ffdda1;color:#7b4400}i.red{background:#d85f56}i.green{background:#26a584}
+footer,aside{font-size:13px;color:#536a78}h3{font-size:17px}aside{margin-top:14px}footer{padding-bottom:12px}
+@media(max-width:780px){main{padding:16px 12px}.review{grid-template-columns:1fr 1fr}section{grid-template-columns:1fr;gap:4px;padding:16px}.card{padding:16px}
+label{font-size:14px;padding:11px 2px}label span{font-size:13px;margin-right:3px}.timeline{grid-template-columns:49px repeat(20,minmax(0,1fr));gap:2px;font-size:11px}p{min-height:auto;margin-bottom:14px}.row{font-size:14px}}
+@media print{main{padding:0}section{display:grid;break-inside:avoid}label{display:none}.card{break-inside:avoid}body{print-color-adjust:exact}}
+</style></head><body><main>
+<header><div><strong>AISTATION　/　DEEPSTREAM 9.2　/　合成测试</strong><h1>工艺区仪表回放</h1></div><div>@summary@</div></header>
+<div class="review">@nav@@panels@</div>
+<div class="card"><h3>各点位的采样记录</h3><div class="timeline"><strong>秒</strong>@axis@</div>@cadence@
+<aside>每格 0.5 秒。蓝色表示读数有效，橙色 × 表示拒读，灰色表示未采样。指示灯按实测灯色显示。悬停可查看原值。</aside></div>
+<footer>本页使用程序生成的 10 秒校验视频和 V4 事件记录。点击上方时间查看对应画面。样本量不足以评定真实仪表精度，演示阈值不适用于现场。</footer>
+</main></body></html>
+

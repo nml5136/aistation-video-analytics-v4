@@ -1,0 +1,10 @@
+kind: plugin
+abi: ais-extension/1
+id: gauge.blue-column
+title: 蓝色液柱高度
+description: 用于色柱试验台的百分比读数示例。真实设备需逐表标定及验证。
+version: 1.0.0
+input: rgb
+output: measurement
+parameters:
+  blue_margin: {title: 蓝色通道最小差值, type: integer, minimum: 10, maximum: 200, default: 45}

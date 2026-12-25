@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "FleetInstance": {
+      "additionalProperties": false,
+      "description": "Compose independently parameterized single-camera templates in one native graph.",
+      "properties": {
+        "cameras": {
+          "maxProperties": 64,
+          "minProperties": 1,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+              "$ref": "#/$defs/Instance"
+            }
+          },
+          "title": "Cameras",
+          "type": "object"
+        },
+        "graph": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Graph",
+          "type": "string"
+        },
+        "live_slots": {
+          "default": 0,
+          "maximum": 64,
+          "minimum": 0,
+          "title": "Live Slots",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "graph",
+        "cameras"
+      ],
+      "title": "FleetInstance",
+      "type": "object"
+    },
+    "Instance": {
+      "additionalProperties": false,
+      "properties": {
+        "graph": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Graph",
+          "type": "string"
+        },
+        "providers": {
+          "maxProperties": 24,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+              "$ref": "#/$defs/Provider"
+            }
+          },
+          "title": "Providers",
+          "type": "object"
+        },
+        "template": {
+          "$ref": "#/$defs/Ref"
+        },
+        "values": {
+          "maxProperties": 64,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {}
+          },
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "template",
+        "graph"
+      ],
+      "title": "Instance",
+      "type": "object"
+    },
+    "Provider": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Capability",
+          "type": "string"
+        },
+        "contract": {
+          "default": "1",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Contract",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "variant": {
+          "default": "default",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Variant",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "capability"
+      ],
+      "title": "Provider",
+      "type": "object"
+    },
+    "Ref": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "Ref",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/Instance"
+    },
+    {
+      "$ref": "#/$defs/FleetInstance"
+    }
+  ]
+}

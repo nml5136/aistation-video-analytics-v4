@@ -1,0 +1,16 @@
+{
+  "id": "ppe-helmet-workwear-v1",
+  "version": "1.0.0",
+  "family": "fcos",
+  "source_sha": "5915e75b35664fc70ff020403ac5a80381c5b768a1055398d39586bd1b8fbe72",
+  "labels": [
+    "helmet",
+    "no_helmet",
+    "vest",
+    "no_vest",
+    "person"
+  ],
+  "license_ref": "internal training candidate, source dataset release pending",
+  "threshold": 0.35,
+  "nms": 0.5
+}

@@ -1,0 +1,15 @@
+# Same reviewed weights, a separate build for testing model upgrades. No accuracy claim.
+title: 穿戴识别升级测试
+recipe:
+  id: ppe-helmet-workwear-v1
+  version: 1.0.1
+  family: fcos
+  source_sha: 5915e75b35664fc70ff020403ac5a80381c5b768a1055398d39586bd1b8fbe72
+  labels: [helmet, no_helmet, vest, no_vest, person]
+  license_ref: internal training candidate, source dataset release pending
+  threshold: 0.35
+  nms: 0.5
+variants:
+  default: {batch: 2, precision: fp16, workspace: 128, optimization: 0, gpu: 0}
+capabilities: {ppe.head: "1"}
+training: 仅改变构建版本以验证切换能力，使用现有权重

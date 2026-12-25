@@ -1,0 +1,7 @@
+# Requires the person pose placement from posture.yaml.
+models:
+  - {id: phone, artifact: "@phone", mode: person, margin: 0.12, limit: 12}
+nodes:
+  - {id: using_phone, op: gesture, deps: [process], pose: pose, model: phone, label: cell_phone, action: phone, score: 0.55}
+bindings:
+  - {id: phone, code: X02, source: gate, root: using_phone, hits: 5, hold_ms: 1200, recover_ms: 1600}

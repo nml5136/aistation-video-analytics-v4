@@ -1,0 +1,3156 @@
+{
+  "$defs": {
+    "Analog": {
+      "additionalProperties": false,
+      "properties": {
+        "center": {
+          "default": [
+            0.5,
+            0.5
+          ],
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Center",
+          "type": "array"
+        },
+        "clockwise": {
+          "default": true,
+          "title": "Clockwise",
+          "type": "boolean"
+        },
+        "dark_needle": {
+          "default": true,
+          "title": "Dark Needle",
+          "type": "boolean"
+        },
+        "dead_arcs": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 8,
+          "title": "Dead Arcs",
+          "type": "array"
+        },
+        "needle_min": {
+          "default": 0.59,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Needle Min",
+          "type": "number"
+        },
+        "radius": {
+          "default": 0.43,
+          "maximum": 0.5,
+          "minimum": 0.15,
+          "title": "Radius",
+          "type": "number"
+        },
+        "ring_min": {
+          "default": 0.48,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Ring Min",
+          "type": "number"
+        },
+        "ticks": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 64,
+          "minItems": 2,
+          "title": "Ticks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ticks"
+      ],
+      "title": "Analog",
+      "type": "object"
+    },
+    "Anchor": {
+      "additionalProperties": false,
+      "properties": {
+        "box": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Box",
+          "type": "array"
+        },
+        "pixels": {
+          "items": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 144,
+          "minItems": 144,
+          "title": "Pixels",
+          "type": "array"
+        }
+      },
+      "required": [
+        "box",
+        "pixels"
+      ],
+      "title": "Anchor",
+      "type": "object"
+    },
+    "Associate": {
+      "additionalProperties": false,
+      "properties": {
+        "ambiguity": {
+          "default": 0.09,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Ambiguity",
+          "type": "number"
+        },
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "min_height": {
+          "default": 0.06,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Height",
+          "type": "number"
+        },
+        "model": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Model",
+          "type": "string"
+        },
+        "negative": {
+          "title": "Negative",
+          "type": "string"
+        },
+        "op": {
+          "const": "associate",
+          "title": "Op",
+          "type": "string"
+        },
+        "part": {
+          "enum": [
+            "head",
+            "torso"
+          ],
+          "title": "Part",
+          "type": "string"
+        },
+        "positive": {
+          "title": "Positive",
+          "type": "string"
+        },
+        "score": {
+          "default": 0.45,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "model",
+        "positive",
+        "negative",
+        "part"
+      ],
+      "title": "Associate",
+      "type": "object"
+    },
+    "Attribute": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "model": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Model",
+          "type": "string"
+        },
+        "op": {
+          "const": "attribute",
+          "title": "Op",
+          "type": "string"
+        },
+        "score": {
+          "default": 0.65,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "model",
+        "label"
+      ],
+      "title": "Attribute",
+      "type": "object"
+    },
+    "Binding": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "cooldown_ms": {
+          "default": 0,
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Cooldown Ms",
+          "type": "integer"
+        },
+        "evidence": {
+          "default": true,
+          "title": "Evidence",
+          "type": "boolean"
+        },
+        "hits": {
+          "default": 1,
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Hits",
+          "type": "integer"
+        },
+        "hold_ms": {
+          "default": 0,
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Hold Ms",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Limits"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_gap_ms": {
+          "anyOf": [
+            {
+              "maximum": 86400000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Gap Ms"
+        },
+        "mode": {
+          "default": "alarm",
+          "enum": [
+            "alarm",
+            "pulse",
+            "counter",
+            "sample",
+            "health"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "period_ms": {
+          "default": 200,
+          "maximum": 3600000,
+          "minimum": 1,
+          "title": "Period Ms",
+          "type": "integer"
+        },
+        "record": {
+          "default": false,
+          "title": "Record",
+          "type": "boolean"
+        },
+        "recover_hits": {
+          "default": 2,
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Recover Hits",
+          "type": "integer"
+        },
+        "recover_ms": {
+          "default": 0,
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Recover Ms",
+          "type": "integer"
+        },
+        "repeat_ms": {
+          "default": 0,
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Repeat Ms",
+          "type": "integer"
+        },
+        "review": {
+          "default": false,
+          "title": "Review",
+          "type": "boolean"
+        },
+        "review_policy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "root": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Root",
+          "type": "string"
+        },
+        "schedule": {
+          "items": {
+            "$ref": "#/$defs/Window"
+          },
+          "maxItems": 32,
+          "title": "Schedule",
+          "type": "array"
+        },
+        "source": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "source",
+        "root"
+      ],
+      "title": "Binding",
+      "type": "object"
+    },
+    "Blink": {
+      "additionalProperties": false,
+      "properties": {
+        "cycles": {
+          "default": 2,
+          "maximum": 8,
+          "minimum": 2,
+          "title": "Cycles",
+          "type": "integer"
+        },
+        "jitter": {
+          "default": 0.35,
+          "maximum": 0.8,
+          "minimum": 0.05,
+          "title": "Jitter",
+          "type": "number"
+        },
+        "max_phase_ms": {
+          "default": 1500,
+          "maximum": 60000,
+          "minimum": 100,
+          "title": "Max Phase Ms",
+          "type": "integer"
+        },
+        "min_phase_ms": {
+          "default": 300,
+          "maximum": 30000,
+          "minimum": 50,
+          "title": "Min Phase Ms",
+          "type": "integer"
+        }
+      },
+      "title": "Blink",
+      "type": "object"
+    },
+    "Climb": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "distance": {
+          "default": 0.04,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Distance",
+          "type": "number"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "line": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "title": "Line",
+          "type": "array"
+        },
+        "op": {
+          "const": "climb",
+          "title": "Op",
+          "type": "string"
+        },
+        "pose": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Pose",
+          "type": "string"
+        },
+        "visibility": {
+          "default": 0.35,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Visibility",
+          "type": "number"
+        },
+        "window_ms": {
+          "default": 3500,
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Window Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "pose",
+        "line"
+      ],
+      "title": "Climb",
+      "type": "object"
+    },
+    "Cluster": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "distance": {
+          "default": 0.06,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Distance",
+          "type": "number"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "iou": {
+          "default": 0.2,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Iou",
+          "type": "number"
+        },
+        "op": {
+          "const": "clusters",
+          "title": "Op",
+          "type": "string"
+        },
+        "ttl_ms": {
+          "default": 5000,
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Ttl Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "op"
+      ],
+      "title": "Cluster",
+      "type": "object"
+    },
+    "Compare": {
+      "additionalProperties": false,
+      "description": "Typed conversion from a fresh measurement to a scene predicate.",
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "max_age_ms": {
+          "default": 0,
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Max Age Ms",
+          "type": "integer"
+        },
+        "max_interval_ms": {
+          "default": 60000,
+          "maximum": 86400000,
+          "minimum": 1,
+          "title": "Max Interval Ms",
+          "type": "integer"
+        },
+        "metric": {
+          "default": "value",
+          "enum": [
+            "value",
+            "delta",
+            "rate"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "op": {
+          "const": "compare",
+          "title": "Op",
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "gt",
+            "ge",
+            "lt",
+            "le",
+            "eq",
+            "ne"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "unit": {
+          "maxLength": 24,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "unit",
+        "relation",
+        "threshold"
+      ],
+      "title": "Compare",
+      "type": "object"
+    },
+    "Count": {
+      "additionalProperties": false,
+      "properties": {
+        "at_least": {
+          "default": 1,
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "At Least",
+          "type": "integer"
+        },
+        "at_most": {
+          "default": 1000,
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "At Most",
+          "type": "integer"
+        },
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "count",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "op"
+      ],
+      "title": "Count",
+      "type": "object"
+    },
+    "Cross": {
+      "additionalProperties": false,
+      "properties": {
+        "band": {
+          "default": 0.005,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Band",
+          "type": "number"
+        },
+        "dedup_ms": {
+          "default": 500,
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Dedup Ms",
+          "type": "integer"
+        },
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "direction": {
+          "default": "both",
+          "enum": [
+            "both",
+            "positive",
+            "negative"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "distance": {
+          "default": 0.015,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Distance",
+          "type": "number"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "line": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "title": "Line",
+          "type": "array"
+        },
+        "op": {
+          "const": "cross",
+          "title": "Op",
+          "type": "string"
+        },
+        "rearm": {
+          "default": 0.035,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Rearm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "line"
+      ],
+      "title": "Cross",
+      "type": "object"
+    },
+    "CustomBehavior": {
+      "additionalProperties": false,
+      "properties": {
+        "behavior": {
+          "$ref": "#/$defs/Ref"
+        },
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "inputs": {
+          "maxProperties": 16,
+          "minProperties": 1,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            }
+          },
+          "title": "Inputs",
+          "type": "object"
+        },
+        "op": {
+          "const": "behavior",
+          "title": "Op",
+          "type": "string"
+        },
+        "params": {
+          "maxProperties": 64,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {}
+          },
+          "title": "Params",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "behavior",
+        "inputs"
+      ],
+      "title": "CustomBehavior",
+      "type": "object"
+    },
+    "Device": {
+      "additionalProperties": false,
+      "properties": {
+        "area": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Area",
+          "type": "array"
+        },
+        "blink": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Blink"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "change": {
+          "default": 0.12,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Change",
+          "type": "number"
+        },
+        "reference": {
+          "default": 0,
+          "title": "Reference",
+          "type": "number"
+        },
+        "threshold": {
+          "default": 90,
+          "maximum": 254,
+          "minimum": 1,
+          "title": "Threshold",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "area"
+      ],
+      "title": "Device",
+      "type": "object"
+    },
+    "Digital": {
+      "additionalProperties": false,
+      "properties": {
+        "decimals": {
+          "default": 0,
+          "maximum": 12,
+          "minimum": 0,
+          "title": "Decimals",
+          "type": "integer"
+        },
+        "digits": {
+          "items": {
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 16,
+          "title": "Digits",
+          "type": "array"
+        },
+        "dot": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dot"
+        },
+        "forbidden": {
+          "items": {
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 24,
+          "title": "Forbidden",
+          "type": "array"
+        },
+        "length": {
+          "default": 0,
+          "maximum": 16,
+          "minimum": 0,
+          "title": "Length",
+          "type": "integer"
+        },
+        "light_on_dark": {
+          "default": true,
+          "title": "Light On Dark",
+          "type": "boolean"
+        },
+        "ocr": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ocr"
+        },
+        "sign": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sign"
+        },
+        "threshold": {
+          "default": 130,
+          "maximum": 254,
+          "minimum": 1,
+          "title": "Threshold",
+          "type": "integer"
+        }
+      },
+      "title": "Digital",
+      "type": "object"
+    },
+    "Direction": {
+      "additionalProperties": false,
+      "properties": {
+        "degrees": {
+          "exclusiveMaximum": 360,
+          "minimum": 0,
+          "title": "Degrees",
+          "type": "number"
+        },
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "distance": {
+          "default": 0.05,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Distance",
+          "type": "number"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "direction",
+          "title": "Op",
+          "type": "string"
+        },
+        "tolerance": {
+          "default": 35,
+          "maximum": 180,
+          "minimum": 1,
+          "title": "Tolerance",
+          "type": "number"
+        },
+        "window_ms": {
+          "default": 1000,
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Window Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "degrees"
+      ],
+      "title": "Direction",
+      "type": "object"
+    },
+    "Fall": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "drop": {
+          "default": 0.13,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Drop",
+          "type": "number"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "fall",
+          "title": "Op",
+          "type": "string"
+        },
+        "pose": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Pose",
+          "type": "string"
+        },
+        "require_transition": {
+          "default": true,
+          "title": "Require Transition",
+          "type": "boolean"
+        },
+        "visibility": {
+          "default": 0.35,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Visibility",
+          "type": "number"
+        },
+        "window_ms": {
+          "default": 1300,
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Window Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "pose"
+      ],
+      "title": "Fall",
+      "type": "object"
+    },
+    "FleetInstance": {
+      "additionalProperties": false,
+      "description": "Compose independently parameterized single-camera templates in one native graph.",
+      "properties": {
+        "cameras": {
+          "maxProperties": 64,
+          "minProperties": 1,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+              "$ref": "#/$defs/Instance"
+            }
+          },
+          "title": "Cameras",
+          "type": "object"
+        },
+        "graph": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Graph",
+          "type": "string"
+        },
+        "live_slots": {
+          "default": 0,
+          "maximum": 64,
+          "minimum": 0,
+          "title": "Live Slots",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "graph",
+        "cameras"
+      ],
+      "title": "FleetInstance",
+      "type": "object"
+    },
+    "Gate": {
+      "additionalProperties": false,
+      "description": "Keep track identity when conditioning it on scene-level predicates.",
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "gate",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "op"
+      ],
+      "title": "Gate",
+      "type": "object"
+    },
+    "Gesture": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "smoking",
+            "phone"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "model": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Model",
+          "type": "string"
+        },
+        "op": {
+          "const": "gesture",
+          "title": "Op",
+          "type": "string"
+        },
+        "pose": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Pose",
+          "type": "string"
+        },
+        "score": {
+          "default": 0.45,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "visibility": {
+          "default": 0.35,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Visibility",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "model",
+        "pose",
+        "label",
+        "action"
+      ],
+      "title": "Gesture",
+      "type": "object"
+    },
+    "Health": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "heartbeat",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "op"
+      ],
+      "title": "Health",
+      "type": "object"
+    },
+    "Hold": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "hits": {
+          "default": 1,
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Hits",
+          "type": "integer"
+        },
+        "hold_ms": {
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Hold Ms",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "hold",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "hold_ms"
+      ],
+      "title": "Hold",
+      "type": "object"
+    },
+    "Inside": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "default": "foot",
+          "enum": [
+            "foot",
+            "center"
+          ],
+          "title": "Anchor",
+          "type": "string"
+        },
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "exclude": {
+          "items": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "maxItems": 128,
+            "minItems": 3,
+            "type": "array"
+          },
+          "maxItems": 16,
+          "title": "Exclude",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "inside",
+          "title": "Op",
+          "type": "string"
+        },
+        "zone": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 128,
+          "minItems": 3,
+          "title": "Zone",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "zone"
+      ],
+      "title": "Inside",
+      "type": "object"
+    },
+    "Inspect": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "inspect",
+          "title": "Op",
+          "type": "string"
+        },
+        "prompt": {
+          "default": "scene",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "op"
+      ],
+      "title": "Inspect",
+      "type": "object"
+    },
+    "Instance": {
+      "additionalProperties": false,
+      "properties": {
+        "graph": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Graph",
+          "type": "string"
+        },
+        "providers": {
+          "maxProperties": 24,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+              "$ref": "#/$defs/Provider"
+            }
+          },
+          "title": "Providers",
+          "type": "object"
+        },
+        "template": {
+          "$ref": "#/$defs/Ref"
+        },
+        "values": {
+          "maxProperties": 64,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {}
+          },
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "template",
+        "graph"
+      ],
+      "title": "Instance",
+      "type": "object"
+    },
+    "Invocation": {
+      "additionalProperties": false,
+      "properties": {
+        "params": {
+          "maxProperties": 64,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {}
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "plugin": {
+          "$ref": "#/$defs/Ref"
+        }
+      },
+      "required": [
+        "plugin"
+      ],
+      "title": "Invocation",
+      "type": "object"
+    },
+    "Join": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "all",
+            "any",
+            "conflict",
+            "not"
+          ],
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "op"
+      ],
+      "title": "Join",
+      "type": "object"
+    },
+    "Limits": {
+      "additionalProperties": false,
+      "properties": {
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "hysteresis": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Hysteresis",
+          "type": "number"
+        },
+        "jump": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Jump"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "stale_ms": {
+          "default": 60000,
+          "maximum": 86400000,
+          "minimum": 100,
+          "title": "Stale Ms",
+          "type": "integer"
+        },
+        "unreadable_ms": {
+          "default": 3000,
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Unreadable Ms",
+          "type": "integer"
+        }
+      },
+      "title": "Limits",
+      "type": "object"
+    },
+    "NativePlugin": {
+      "additionalProperties": false,
+      "properties": {
+        "call": {
+          "$ref": "#/$defs/Invocation"
+        },
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "extension",
+          "title": "Op",
+          "type": "string"
+        },
+        "pose": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pose"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "call"
+      ],
+      "title": "NativePlugin",
+      "type": "object"
+    },
+    "ObjectSelector": {
+      "additionalProperties": false,
+      "description": "Crop primary tracks or an unambiguous child detection. Keep the root identity.",
+      "properties": {
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Labels",
+          "type": "array"
+        },
+        "min_height": {
+          "default": 8,
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Min Height",
+          "type": "integer"
+        },
+        "min_score": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Score",
+          "type": "number"
+        },
+        "min_width": {
+          "default": 8,
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Min Width",
+          "type": "integer"
+        },
+        "via": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Upstream object detector. Omit to select primary tracks.",
+          "title": "Via"
+        },
+        "window": {
+          "default": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Window",
+          "type": "array"
+        }
+      },
+      "required": [
+        "labels"
+      ],
+      "title": "ObjectSelector",
+      "type": "object"
+    },
+    "Objects": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Labels",
+          "type": "array"
+        },
+        "min_height": {
+          "default": 0.01,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Height",
+          "type": "number"
+        },
+        "model": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Model",
+          "type": "string"
+        },
+        "op": {
+          "const": "objects",
+          "title": "Op",
+          "type": "string"
+        },
+        "score": {
+          "default": 0.4,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "model",
+        "labels"
+      ],
+      "title": "Objects",
+      "type": "object"
+    },
+    "Occupancy": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "fraction": {
+          "default": 0.25,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Fraction",
+          "type": "number"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "occupancy",
+          "title": "Op",
+          "type": "string"
+        },
+        "zone": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 128,
+          "minItems": 3,
+          "title": "Zone",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "zone"
+      ],
+      "title": "Occupancy",
+      "type": "object"
+    },
+    "Pipeline": {
+      "additionalProperties": false,
+      "properties": {
+        "budget_mb": {
+          "default": 3072,
+          "maximum": 65536,
+          "minimum": 128,
+          "title": "Budget Mb",
+          "type": "integer"
+        },
+        "latency_ms": {
+          "default": 200,
+          "maximum": 60000,
+          "minimum": 0,
+          "title": "Latency Ms",
+          "type": "integer"
+        },
+        "live_slots": {
+          "default": 0,
+          "description": "Reserve tracker capacity for in-place RTSP source changes. Zero uses a fixed source set.",
+          "maximum": 64,
+          "minimum": 0,
+          "title": "Live Slots",
+          "type": "integer"
+        },
+        "post_sec": {
+          "default": 8,
+          "maximum": 180,
+          "minimum": 1,
+          "title": "Post Sec",
+          "type": "integer"
+        },
+        "pre_sec": {
+          "default": 6,
+          "maximum": 90,
+          "minimum": 0,
+          "title": "Pre Sec",
+          "type": "integer"
+        },
+        "queue": {
+          "default": 4,
+          "maximum": 64,
+          "minimum": 1,
+          "title": "Queue",
+          "type": "integer"
+        },
+        "surface": {
+          "default": "nv12",
+          "enum": [
+            "nv12",
+            "rgba"
+          ],
+          "title": "Surface",
+          "type": "string"
+        },
+        "timeout_us": {
+          "default": 40000,
+          "maximum": 500000,
+          "minimum": 1000,
+          "title": "Timeout Us",
+          "type": "integer"
+        },
+        "trace": {
+          "default": false,
+          "title": "Trace",
+          "type": "boolean"
+        },
+        "tracker": {
+          "default": "nvdcf",
+          "enum": [
+            "nvdcf",
+            "nvsort",
+            "iou",
+            "off"
+          ],
+          "title": "Tracker",
+          "type": "string"
+        }
+      },
+      "title": "Pipeline",
+      "type": "object"
+    },
+    "Placement": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "limit": {
+          "default": 16,
+          "maximum": 128,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "margin": {
+          "default": 0.1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Margin",
+          "type": "number"
+        },
+        "mode": {
+          "enum": [
+            "primary",
+            "frame",
+            "person",
+            "object",
+            "field"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provider"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObjectSelector"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "mode"
+      ],
+      "title": "Placement",
+      "type": "object"
+    },
+    "PointConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "analog": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Analog"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "anchors": {
+          "items": {
+            "$ref": "#/$defs/Anchor"
+          },
+          "maxItems": 8,
+          "title": "Anchors",
+          "type": "array"
+        },
+        "correlation": {
+          "default": 0.78,
+          "maximum": 1,
+          "minimum": 0.5,
+          "title": "Correlation",
+          "type": "number"
+        },
+        "device": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Device"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "digital": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Digital"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "extension": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Invocation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "height": {
+          "maximum": 1024,
+          "minimum": 24,
+          "title": "Height",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "analog",
+            "digital",
+            "lamp",
+            "valve",
+            "surface",
+            "extension"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "match_iou": {
+          "default": 0.6,
+          "maximum": 1.0,
+          "minimum": 0.25,
+          "title": "Match Iou",
+          "type": "number"
+        },
+        "max_shift": {
+          "default": 5,
+          "maximum": 24,
+          "minimum": 0,
+          "title": "Max Shift",
+          "type": "integer"
+        },
+        "maximum": {
+          "default": 1000000000000.0,
+          "title": "Maximum",
+          "type": "number"
+        },
+        "minimum": {
+          "default": -1000000000000.0,
+          "title": "Minimum",
+          "type": "number"
+        },
+        "output": {
+          "anyOf": [
+            {
+              "enum": [
+                "measurement",
+                "state"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output"
+        },
+        "quad": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "title": "Quad",
+          "type": "array"
+        },
+        "scale": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000.0,
+          "title": "Scale",
+          "type": "number"
+        },
+        "source": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Source",
+          "type": "string"
+        },
+        "unit": {
+          "maxLength": 24,
+          "title": "Unit",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        },
+        "width": {
+          "maximum": 1024,
+          "minimum": 32,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "source",
+        "kind",
+        "quad",
+        "width",
+        "height",
+        "unit"
+      ],
+      "title": "PointConfig",
+      "type": "object"
+    },
+    "Provider": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Capability",
+          "type": "string"
+        },
+        "contract": {
+          "default": "1",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Contract",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "variant": {
+          "default": "default",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Variant",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "capability"
+      ],
+      "title": "Provider",
+      "type": "object"
+    },
+    "Quality": {
+      "additionalProperties": false,
+      "properties": {
+        "bright": {
+          "default": 245,
+          "maximum": 255,
+          "minimum": 128,
+          "title": "Bright",
+          "type": "number"
+        },
+        "contrast": {
+          "default": 6,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Contrast",
+          "type": "number"
+        },
+        "dark": {
+          "default": 14,
+          "maximum": 128,
+          "minimum": 0,
+          "title": "Dark",
+          "type": "number"
+        },
+        "freeze_diff": {
+          "default": 0.05,
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Freeze Diff",
+          "type": "number"
+        },
+        "freeze_ms": {
+          "default": 5000,
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Freeze Ms",
+          "type": "integer"
+        },
+        "sharpness": {
+          "default": 4,
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Sharpness",
+          "type": "number"
+        },
+        "shift_px": {
+          "default": 0,
+          "maximum": 16,
+          "minimum": 0,
+          "title": "Shift Px",
+          "type": "integer"
+        },
+        "static": {
+          "default": false,
+          "title": "Static",
+          "type": "boolean"
+        }
+      },
+      "title": "Quality",
+      "type": "object"
+    },
+    "QualityNode": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "quality",
+          "title": "Op",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "enum": [
+              "dark",
+              "bright",
+              "blur",
+              "obscured",
+              "freeze",
+              "shift",
+              "timestamp",
+              "decode"
+            ],
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "op"
+      ],
+      "title": "QualityNode",
+      "type": "object"
+    },
+    "Reading": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "reading",
+            "device"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "point": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Point",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "point"
+      ],
+      "title": "Reading",
+      "type": "object"
+    },
+    "Ref": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "Ref",
+      "type": "object"
+    },
+    "RoiResult": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "model": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Model",
+          "type": "string"
+        },
+        "op": {
+          "const": "roi",
+          "title": "Op",
+          "type": "string"
+        },
+        "score": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "model"
+      ],
+      "title": "RoiResult",
+      "type": "object"
+    },
+    "Sequence": {
+      "additionalProperties": false,
+      "properties": {
+        "departure_hits": {
+          "default": 2,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Departure Hits",
+          "type": "integer"
+        },
+        "departure_step": {
+          "default": false,
+          "title": "Departure Step",
+          "type": "boolean"
+        },
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "sequence",
+          "title": "Op",
+          "type": "string"
+        },
+        "same_actor": {
+          "default": false,
+          "title": "Same Actor",
+          "type": "boolean"
+        },
+        "timeout_ms": {
+          "default": 120000,
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Timeout Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "op"
+      ],
+      "title": "Sequence",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "loop": {
+          "default": false,
+          "title": "Loop",
+          "type": "boolean"
+        },
+        "quality": {
+          "$ref": "#/$defs/Quality"
+        },
+        "ref": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Ref",
+          "type": "string"
+        },
+        "silence_ms": {
+          "default": 5000,
+          "maximum": 600000,
+          "minimum": 500,
+          "title": "Silence Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "ref"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "StateIs": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "max_age_ms": {
+          "default": 0,
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Max Age Ms",
+          "type": "integer"
+        },
+        "op": {
+          "const": "state_is",
+          "title": "Op",
+          "type": "string"
+        },
+        "states": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "States",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "states"
+      ],
+      "title": "StateIs",
+      "type": "object"
+    },
+    "Stationary": {
+      "additionalProperties": false,
+      "properties": {
+        "deps": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Deps",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "stationary",
+          "title": "Op",
+          "type": "string"
+        },
+        "radius": {
+          "default": 0.02,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Radius",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "op"
+      ],
+      "title": "Stationary",
+      "type": "object"
+    },
+    "Window": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "maximum": 1440,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "offset_minutes": {
+          "default": 480,
+          "maximum": 840,
+          "minimum": -720,
+          "title": "Offset Minutes",
+          "type": "integer"
+        },
+        "start": {
+          "exclusiveMaximum": 1440,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "weekdays": {
+          "items": {
+            "maximum": 7,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 7,
+          "minItems": 1,
+          "title": "Weekdays",
+          "type": "array"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "Window",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "api": {
+      "const": "aistation/v4",
+      "default": "aistation/v4",
+      "title": "Api",
+      "type": "string"
+    },
+    "bindings": {
+      "items": {
+        "$ref": "#/$defs/Binding"
+      },
+      "maxItems": 512,
+      "minItems": 1,
+      "title": "Bindings",
+      "type": "array"
+    },
+    "gpu": {
+      "default": 0,
+      "maximum": 63,
+      "minimum": 0,
+      "title": "Gpu",
+      "type": "integer"
+    },
+    "graph": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+      "title": "Graph",
+      "type": "string"
+    },
+    "instance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Instance"
+        },
+        {
+          "$ref": "#/$defs/FleetInstance"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Instance"
+    },
+    "models": {
+      "items": {
+        "$ref": "#/$defs/Placement"
+      },
+      "maxItems": 24,
+      "title": "Models",
+      "type": "array"
+    },
+    "nodes": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "all": "#/$defs/Join",
+            "any": "#/$defs/Join",
+            "associate": "#/$defs/Associate",
+            "attribute": "#/$defs/Attribute",
+            "behavior": "#/$defs/CustomBehavior",
+            "climb": "#/$defs/Climb",
+            "clusters": "#/$defs/Cluster",
+            "compare": "#/$defs/Compare",
+            "conflict": "#/$defs/Join",
+            "count": "#/$defs/Count",
+            "cross": "#/$defs/Cross",
+            "device": "#/$defs/Reading",
+            "direction": "#/$defs/Direction",
+            "extension": "#/$defs/NativePlugin",
+            "fall": "#/$defs/Fall",
+            "gate": "#/$defs/Gate",
+            "gesture": "#/$defs/Gesture",
+            "heartbeat": "#/$defs/Health",
+            "hold": "#/$defs/Hold",
+            "inside": "#/$defs/Inside",
+            "inspect": "#/$defs/Inspect",
+            "not": "#/$defs/Join",
+            "objects": "#/$defs/Objects",
+            "occupancy": "#/$defs/Occupancy",
+            "quality": "#/$defs/QualityNode",
+            "reading": "#/$defs/Reading",
+            "roi": "#/$defs/RoiResult",
+            "sequence": "#/$defs/Sequence",
+            "state_is": "#/$defs/StateIs",
+            "stationary": "#/$defs/Stationary"
+          },
+          "propertyName": "op"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/Objects"
+          },
+          {
+            "$ref": "#/$defs/Inside"
+          },
+          {
+            "$ref": "#/$defs/Cross"
+          },
+          {
+            "$ref": "#/$defs/Direction"
+          },
+          {
+            "$ref": "#/$defs/Stationary"
+          },
+          {
+            "$ref": "#/$defs/Associate"
+          },
+          {
+            "$ref": "#/$defs/Cluster"
+          },
+          {
+            "$ref": "#/$defs/Attribute"
+          },
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "$ref": "#/$defs/Fall"
+          },
+          {
+            "$ref": "#/$defs/Climb"
+          },
+          {
+            "$ref": "#/$defs/Occupancy"
+          },
+          {
+            "$ref": "#/$defs/Count"
+          },
+          {
+            "$ref": "#/$defs/Join"
+          },
+          {
+            "$ref": "#/$defs/Hold"
+          },
+          {
+            "$ref": "#/$defs/Sequence"
+          },
+          {
+            "$ref": "#/$defs/QualityNode"
+          },
+          {
+            "$ref": "#/$defs/Health"
+          },
+          {
+            "$ref": "#/$defs/Reading"
+          },
+          {
+            "$ref": "#/$defs/Compare"
+          },
+          {
+            "$ref": "#/$defs/StateIs"
+          },
+          {
+            "$ref": "#/$defs/Gate"
+          },
+          {
+            "$ref": "#/$defs/RoiResult"
+          },
+          {
+            "$ref": "#/$defs/NativePlugin"
+          },
+          {
+            "$ref": "#/$defs/CustomBehavior"
+          },
+          {
+            "$ref": "#/$defs/Inspect"
+          }
+        ]
+      },
+      "maxItems": 256,
+      "minItems": 1,
+      "title": "Nodes",
+      "type": "array"
+    },
+    "pipeline": {
+      "$ref": "#/$defs/Pipeline"
+    },
+    "points": {
+      "items": {
+        "$ref": "#/$defs/PointConfig"
+      },
+      "maxItems": 128,
+      "title": "Points",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "test": {
+      "default": true,
+      "title": "Test",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "graph",
+    "sources",
+    "nodes",
+    "bindings"
+  ],
+  "title": "Graph",
+  "type": "object"
+}

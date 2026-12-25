@@ -1,0 +1,11 @@
+kind: correlation
+id: fixture.gate-panel
+title: 门岗事件后工艺区压力条件
+version: 1.0.0
+mode: sequence
+window_ms: 30000
+lateness_ms: 1000
+code: TEST_GATE_PANEL
+ports:
+  - {graph: watch, source: view, binding: loiter, transitions: [OPEN]}
+  - {graph: area, source: view, binding: pressure, transitions: [GOOD], unit: MPa, above: 0.65}

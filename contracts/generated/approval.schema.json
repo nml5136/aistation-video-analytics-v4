@@ -1,0 +1,48 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "decision": {
+      "const": "approved",
+      "title": "Decision",
+      "type": "string"
+    },
+    "digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Digest",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "models",
+        "points",
+        "assets"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "report_sha": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Report Sha",
+      "type": "string"
+    },
+    "reviewer": {
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "tenant": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+      "title": "Tenant",
+      "type": "string"
+    }
+  },
+  "required": [
+    "tenant",
+    "kind",
+    "digest",
+    "report_sha",
+    "reviewer",
+    "decision"
+  ],
+  "title": "Approval",
+  "type": "object"
+}

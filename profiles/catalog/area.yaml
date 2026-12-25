@@ -1,0 +1,78 @@
+# This fixture has a calibration panel on the left and SDK street video on the right.
+# No production zone, point geometry, threshold or safety procedure is implied.
+kind: template
+id: fixture.process-area
+version: 1.0.0
+title: 工艺区四场景联合判断演示
+scenes: [personnel, instrument, equipment, spatial]
+parameters:
+  camera: {title: 摄像机引用, type: name}
+  zone: {title: 监测区域, type: polygon}
+  duration: {title: 停留门槛, type: integer, unit: ms, minimum: 0, maximum: 60000, default: 200}
+  pressure: {title: 演示压力阈值, type: number, unit: MPa, minimum: 0, maximum: 1.6, default: 0.65}
+  fill: {title: 演示液柱阈值, type: number, unit: "%", minimum: 0, maximum: 100, default: 50}
+providers:
+  main: {capability: object.person.detect, contract: "1", labels: [person]}
+graph:
+  pipeline: {tracker: nvdcf, trace: true}
+  sources:
+    - {id: view, ref: {$param: camera}, quality: {static: true}}
+  models:
+    - {id: main, mode: primary}
+  points:
+    - id: PI-101
+      source: view
+      version: bench1
+      kind: analog
+      unit: MPa
+      minimum: 0
+      maximum: 1.6
+      width: 256
+      height: 256
+      analog: {ticks: [[315, 0], [45, 1.6]]}
+      quad: [[0.041688379,0.185528757],[0.174570089,0.185528757],[0.174570089,0.658627087],[0.041688379,0.658627087]]
+    - id: HL-103
+      source: view
+      version: bench1
+      kind: lamp
+      unit: ""
+      width: 48
+      height: 48
+      device: {area: [0.15, 0.15, 0.7, 0.7]}
+      quad: [[0.250130276,0.615955473],[0.274622199,0.615955473],[0.274622199,0.703153989],[0.250130276,0.703153989]]
+    - id: LI-201
+      source: view
+      version: bench1
+      kind: extension
+      output: measurement
+      extension: {plugin: {id: gauge.blue-column, version: 1.0.0}}
+      unit: "%"
+      minimum: 0
+      maximum: 100
+      width: 64
+      height: 200
+      quad: [[0.427305888,0.185528757],[0.460135487,0.185528757],[0.460135487,0.554730983],[0.427305888,0.554730983]]
+  nodes:
+    - {id: people, op: objects, model: main, labels: [person], score: 0.35}
+    - id: stay
+      op: behavior
+      behavior: {id: person.dwell, version: 1.0.0}
+      inputs: {subjects: people}
+      params: {polygon: {$param: zone}, threshold: {$param: duration}}
+    - {id: dial, op: reading, point: PI-101}
+    - {id: light, op: device, point: HL-103}
+    - {id: column, op: reading, point: LI-201}
+    - {id: pressure_ok, op: compare, deps: [dial], unit: MPa, relation: gt, threshold: {$param: pressure}, max_age_ms: 900}
+    - {id: indicator_on, op: state_is, deps: [light], states: [GREEN], max_age_ms: 450}
+    - {id: column_ok, op: compare, deps: [column], unit: "%", relation: gt, threshold: {$param: fill}, max_age_ms: 900}
+    - {id: joint, op: gate, deps: [stay, pressure_ok, indicator_on, column_ok]}
+  bindings:
+    - {id: pressure, source: view, code: PRESSURE, root: dial, mode: sample, period_ms: 1000}
+    - {id: lamp, source: view, code: LIGHT, root: light, mode: sample, period_ms: 500}
+    - {id: level, source: view, code: LEVEL, root: column, mode: sample, period_ms: 1000}
+    - id: combined
+      source: view
+      code: TEST_JOIN
+      root: joint
+      period_ms: 200
+      review_policy: {id: meter.exception, version: 1.0.0}

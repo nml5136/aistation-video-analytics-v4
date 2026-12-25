@@ -1,0 +1,8 @@
+template: {id: station.watch, version: 1.0.0}
+graph: watch
+values:
+  camera: cam1
+  duration: 400
+  zone: [[0.1, 0.1],[0.9, 0.1],[0.9, 0.9],[0.1, 0.9]]
+providers:
+  main: {id: yolox-s, version: 1.0.0, capability: object.person.detect, contract: "1"}

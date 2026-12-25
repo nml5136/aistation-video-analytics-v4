@@ -1,0 +1,5955 @@
+{
+  "components": {
+    "schemas": {
+      "Ack": {
+        "additionalProperties": false,
+        "properties": {
+          "consumer": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Consumer",
+            "type": "string"
+          },
+          "cursor": {
+            "exclusiveMaximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Cursor",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "consumer",
+          "cursor"
+        ],
+        "title": "Ack",
+        "type": "object"
+      },
+      "Analog": {
+        "additionalProperties": false,
+        "properties": {
+          "center": {
+            "default": [
+              0.5,
+              0.5
+            ],
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              }
+            ],
+            "title": "Center",
+            "type": "array"
+          },
+          "clockwise": {
+            "default": true,
+            "title": "Clockwise",
+            "type": "boolean"
+          },
+          "dark_needle": {
+            "default": true,
+            "title": "Dark Needle",
+            "type": "boolean"
+          },
+          "dead_arcs": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "maxItems": 8,
+            "title": "Dead Arcs",
+            "type": "array"
+          },
+          "needle_min": {
+            "default": 0.59,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Needle Min",
+            "type": "number"
+          },
+          "radius": {
+            "default": 0.43,
+            "maximum": 0.5,
+            "minimum": 0.15,
+            "title": "Radius",
+            "type": "number"
+          },
+          "ring_min": {
+            "default": 0.48,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Ring Min",
+            "type": "number"
+          },
+          "ticks": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "maxItems": 64,
+            "minItems": 2,
+            "title": "Ticks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ticks"
+        ],
+        "title": "Analog",
+        "type": "object"
+      },
+      "Anchor": {
+        "additionalProperties": false,
+        "properties": {
+          "box": {
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              }
+            ],
+            "title": "Box",
+            "type": "array"
+          },
+          "pixels": {
+            "items": {
+              "maximum": 255.0,
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "maxItems": 144,
+            "minItems": 144,
+            "title": "Pixels",
+            "type": "array"
+          }
+        },
+        "required": [
+          "box",
+          "pixels"
+        ],
+        "title": "Anchor",
+        "type": "object"
+      },
+      "Apply": {
+        "additionalProperties": false,
+        "properties": {
+          "expected": {
+            "exclusiveMaximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Expected",
+            "type": "integer"
+          },
+          "graph": {
+            "$ref": "#/components/schemas/Graph"
+          },
+          "require_in_place": {
+            "default": false,
+            "title": "Require In Place",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "graph",
+          "expected"
+        ],
+        "title": "Apply",
+        "type": "object"
+      },
+      "Associate": {
+        "additionalProperties": false,
+        "properties": {
+          "ambiguity": {
+            "default": 0.09,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Ambiguity",
+            "type": "number"
+          },
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "min_height": {
+            "default": 0.06,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Min Height",
+            "type": "number"
+          },
+          "model": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Model",
+            "type": "string"
+          },
+          "negative": {
+            "title": "Negative",
+            "type": "string"
+          },
+          "op": {
+            "const": "associate",
+            "title": "Op",
+            "type": "string"
+          },
+          "part": {
+            "enum": [
+              "head",
+              "torso"
+            ],
+            "title": "Part",
+            "type": "string"
+          },
+          "positive": {
+            "title": "Positive",
+            "type": "string"
+          },
+          "score": {
+            "default": 0.45,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "model",
+          "positive",
+          "negative",
+          "part"
+        ],
+        "title": "Associate",
+        "type": "object"
+      },
+      "Attribute": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "model": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Model",
+            "type": "string"
+          },
+          "op": {
+            "const": "attribute",
+            "title": "Op",
+            "type": "string"
+          },
+          "score": {
+            "default": 0.65,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "model",
+          "label"
+        ],
+        "title": "Attribute",
+        "type": "object"
+      },
+      "Behavior": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "default": "",
+            "maxLength": 1024,
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "inputs": {
+            "maxProperties": 16,
+            "minProperties": 1,
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+                "enum": [
+                  "track",
+                  "scene",
+                  "reading",
+                  "device",
+                  "boxes",
+                  "cluster"
+                ],
+                "type": "string"
+              }
+            },
+            "title": "Inputs",
+            "type": "object"
+          },
+          "kind": {
+            "const": "behavior",
+            "default": "behavior",
+            "title": "Kind",
+            "type": "string"
+          },
+          "nodes": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "title": "Nodes",
+            "type": "array"
+          },
+          "output": {
+            "enum": [
+              "track",
+              "scene",
+              "pulse",
+              "cluster"
+            ],
+            "title": "Output",
+            "type": "string"
+          },
+          "parameters": {
+            "maxProperties": 64,
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+                "$ref": "#/components/schemas/Parameter"
+              }
+            },
+            "title": "Parameters",
+            "type": "object"
+          },
+          "root": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Root",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "title",
+          "inputs",
+          "output",
+          "nodes",
+          "root"
+        ],
+        "title": "Behavior",
+        "type": "object"
+      },
+      "Binding": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Code",
+            "type": "string"
+          },
+          "cooldown_ms": {
+            "default": 0,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Cooldown Ms",
+            "type": "integer"
+          },
+          "evidence": {
+            "default": true,
+            "title": "Evidence",
+            "type": "boolean"
+          },
+          "hits": {
+            "default": 1,
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Hits",
+            "type": "integer"
+          },
+          "hold_ms": {
+            "default": 0,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Hold Ms",
+            "type": "integer"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "limits": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Limits"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_gap_ms": {
+            "anyOf": [
+              {
+                "maximum": 86400000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Gap Ms"
+          },
+          "mode": {
+            "default": "alarm",
+            "enum": [
+              "alarm",
+              "pulse",
+              "counter",
+              "sample",
+              "health"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "period_ms": {
+            "default": 200,
+            "maximum": 3600000.0,
+            "minimum": 1.0,
+            "title": "Period Ms",
+            "type": "integer"
+          },
+          "record": {
+            "default": false,
+            "title": "Record",
+            "type": "boolean"
+          },
+          "recover_hits": {
+            "default": 2,
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Recover Hits",
+            "type": "integer"
+          },
+          "recover_ms": {
+            "default": 0,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Recover Ms",
+            "type": "integer"
+          },
+          "repeat_ms": {
+            "default": 0,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Repeat Ms",
+            "type": "integer"
+          },
+          "review": {
+            "default": false,
+            "title": "Review",
+            "type": "boolean"
+          },
+          "review_policy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Ref"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "root": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Root",
+            "type": "string"
+          },
+          "schedule": {
+            "items": {
+              "$ref": "#/components/schemas/Window"
+            },
+            "maxItems": 32,
+            "title": "Schedule",
+            "type": "array"
+          },
+          "source": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "source",
+          "root"
+        ],
+        "title": "Binding",
+        "type": "object"
+      },
+      "Blink": {
+        "additionalProperties": false,
+        "properties": {
+          "cycles": {
+            "default": 2,
+            "maximum": 8.0,
+            "minimum": 2.0,
+            "title": "Cycles",
+            "type": "integer"
+          },
+          "jitter": {
+            "default": 0.35,
+            "maximum": 0.8,
+            "minimum": 0.05,
+            "title": "Jitter",
+            "type": "number"
+          },
+          "max_phase_ms": {
+            "default": 1500,
+            "maximum": 60000.0,
+            "minimum": 100.0,
+            "title": "Max Phase Ms",
+            "type": "integer"
+          },
+          "min_phase_ms": {
+            "default": 300,
+            "maximum": 30000.0,
+            "minimum": 50.0,
+            "title": "Min Phase Ms",
+            "type": "integer"
+          }
+        },
+        "title": "Blink",
+        "type": "object"
+      },
+      "Change": {
+        "additionalProperties": false,
+        "properties": {
+          "digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Digest",
+            "type": "string"
+          },
+          "expected": {
+            "enum": [
+              "DRAFT",
+              "VALIDATED",
+              "RELEASED",
+              "DISABLED"
+            ],
+            "title": "Expected",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "target": {
+            "enum": [
+              "VALIDATED",
+              "RELEASED",
+              "DISABLED",
+              "RETIRED"
+            ],
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "digest",
+          "expected",
+          "target",
+          "reason"
+        ],
+        "title": "Change",
+        "type": "object"
+      },
+      "Climb": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "distance": {
+            "default": 0.04,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Distance",
+            "type": "number"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "line": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              }
+            ],
+            "title": "Line",
+            "type": "array"
+          },
+          "op": {
+            "const": "climb",
+            "title": "Op",
+            "type": "string"
+          },
+          "pose": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Pose",
+            "type": "string"
+          },
+          "visibility": {
+            "default": 0.35,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Visibility",
+            "type": "number"
+          },
+          "window_ms": {
+            "default": 3500,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Window Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "pose",
+          "line"
+        ],
+        "title": "Climb",
+        "type": "object"
+      },
+      "Cluster": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "distance": {
+            "default": 0.06,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Distance",
+            "type": "number"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "iou": {
+            "default": 0.2,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Iou",
+            "type": "number"
+          },
+          "op": {
+            "const": "clusters",
+            "title": "Op",
+            "type": "string"
+          },
+          "ttl_ms": {
+            "default": 5000,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Ttl Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "op"
+        ],
+        "title": "Cluster",
+        "type": "object"
+      },
+      "Compare": {
+        "additionalProperties": false,
+        "description": "Typed conversion from a fresh measurement to a scene predicate.",
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "max_age_ms": {
+            "default": 0,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Max Age Ms",
+            "type": "integer"
+          },
+          "max_interval_ms": {
+            "default": 60000,
+            "maximum": 86400000.0,
+            "minimum": 1.0,
+            "title": "Max Interval Ms",
+            "type": "integer"
+          },
+          "metric": {
+            "default": "value",
+            "enum": [
+              "value",
+              "delta",
+              "rate"
+            ],
+            "title": "Metric",
+            "type": "string"
+          },
+          "op": {
+            "const": "compare",
+            "title": "Op",
+            "type": "string"
+          },
+          "relation": {
+            "enum": [
+              "gt",
+              "ge",
+              "lt",
+              "le",
+              "eq",
+              "ne"
+            ],
+            "title": "Relation",
+            "type": "string"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "number"
+          },
+          "unit": {
+            "maxLength": 24,
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "unit",
+          "relation",
+          "threshold"
+        ],
+        "title": "Compare",
+        "type": "object"
+      },
+      "Correlation": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Code",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 1024,
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "const": "correlation",
+            "default": "correlation",
+            "title": "Kind",
+            "type": "string"
+          },
+          "lateness_ms": {
+            "default": 1000,
+            "maximum": 60000.0,
+            "minimum": 0.0,
+            "title": "Lateness Ms",
+            "type": "integer"
+          },
+          "mode": {
+            "default": "all",
+            "enum": [
+              "all",
+              "sequence"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "ports": {
+            "items": {
+              "$ref": "#/components/schemas/EventPort"
+            },
+            "maxItems": 8,
+            "minItems": 2,
+            "title": "Ports",
+            "type": "array"
+          },
+          "title": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Version",
+            "type": "string"
+          },
+          "window_ms": {
+            "maximum": 3600000.0,
+            "minimum": 1.0,
+            "title": "Window Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "title",
+          "ports",
+          "window_ms",
+          "code"
+        ],
+        "title": "Correlation",
+        "type": "object"
+      },
+      "Count": {
+        "additionalProperties": false,
+        "properties": {
+          "at_least": {
+            "default": 1,
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "At Least",
+            "type": "integer"
+          },
+          "at_most": {
+            "default": 1000,
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "At Most",
+            "type": "integer"
+          },
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "const": "count",
+            "title": "Op",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "op"
+        ],
+        "title": "Count",
+        "type": "object"
+      },
+      "Cross": {
+        "additionalProperties": false,
+        "properties": {
+          "band": {
+            "default": 0.005,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Band",
+            "type": "number"
+          },
+          "dedup_ms": {
+            "default": 500,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Dedup Ms",
+            "type": "integer"
+          },
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "direction": {
+            "default": "both",
+            "enum": [
+              "both",
+              "positive",
+              "negative"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "distance": {
+            "default": 0.015,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Distance",
+            "type": "number"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "line": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              }
+            ],
+            "title": "Line",
+            "type": "array"
+          },
+          "op": {
+            "const": "cross",
+            "title": "Op",
+            "type": "string"
+          },
+          "rearm": {
+            "default": 0.035,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Rearm",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "line"
+        ],
+        "title": "Cross",
+        "type": "object"
+      },
+      "CustomBehavior": {
+        "additionalProperties": false,
+        "properties": {
+          "behavior": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "inputs": {
+            "maxProperties": 16,
+            "minProperties": 1,
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+                "type": "string"
+              }
+            },
+            "title": "Inputs",
+            "type": "object"
+          },
+          "op": {
+            "const": "behavior",
+            "title": "Op",
+            "type": "string"
+          },
+          "params": {
+            "maxProperties": 64,
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {}
+            },
+            "title": "Params",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "behavior",
+          "inputs"
+        ],
+        "title": "CustomBehavior",
+        "type": "object"
+      },
+      "Dataset": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "default": "",
+            "maxLength": 1024,
+            "title": "Description",
+            "type": "string"
+          },
+          "group": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Group",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "const": "dataset",
+            "default": "dataset",
+            "title": "Kind",
+            "type": "string"
+          },
+          "license_ref": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "License Ref",
+            "type": "string"
+          },
+          "manifest_sha": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Manifest Sha",
+            "type": "string"
+          },
+          "samples": {
+            "exclusiveMinimum": 0.0,
+            "title": "Samples",
+            "type": "integer"
+          },
+          "split": {
+            "enum": [
+              "training",
+              "validation",
+              "blind",
+              "replay"
+            ],
+            "title": "Split",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "title",
+          "manifest_sha",
+          "split",
+          "samples",
+          "license_ref",
+          "group"
+        ],
+        "title": "Dataset",
+        "type": "object"
+      },
+      "Device": {
+        "additionalProperties": false,
+        "properties": {
+          "area": {
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              }
+            ],
+            "title": "Area",
+            "type": "array"
+          },
+          "blink": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Blink"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "change": {
+            "default": 0.12,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Change",
+            "type": "number"
+          },
+          "reference": {
+            "default": 0,
+            "title": "Reference",
+            "type": "number"
+          },
+          "threshold": {
+            "default": 90,
+            "maximum": 254.0,
+            "minimum": 1.0,
+            "title": "Threshold",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "area"
+        ],
+        "title": "Device",
+        "type": "object"
+      },
+      "Digital": {
+        "additionalProperties": false,
+        "properties": {
+          "decimals": {
+            "default": 0,
+            "maximum": 12.0,
+            "minimum": 0.0,
+            "title": "Decimals",
+            "type": "integer"
+          },
+          "digits": {
+            "items": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "maxItems": 16,
+            "title": "Digits",
+            "type": "array"
+          },
+          "dot": {
+            "anyOf": [
+              {
+                "maxItems": 4,
+                "minItems": 4,
+                "prefixItems": [
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dot"
+          },
+          "forbidden": {
+            "items": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "maxItems": 24,
+            "title": "Forbidden",
+            "type": "array"
+          },
+          "length": {
+            "default": 0,
+            "maximum": 16.0,
+            "minimum": 0.0,
+            "title": "Length",
+            "type": "integer"
+          },
+          "light_on_dark": {
+            "default": true,
+            "title": "Light On Dark",
+            "type": "boolean"
+          },
+          "ocr": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ocr"
+          },
+          "sign": {
+            "anyOf": [
+              {
+                "maxItems": 4,
+                "minItems": 4,
+                "prefixItems": [
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sign"
+          },
+          "threshold": {
+            "default": 130,
+            "maximum": 254.0,
+            "minimum": 1.0,
+            "title": "Threshold",
+            "type": "integer"
+          }
+        },
+        "title": "Digital",
+        "type": "object"
+      },
+      "Direction": {
+        "additionalProperties": false,
+        "properties": {
+          "degrees": {
+            "exclusiveMaximum": 360.0,
+            "minimum": 0.0,
+            "title": "Degrees",
+            "type": "number"
+          },
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "distance": {
+            "default": 0.05,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Distance",
+            "type": "number"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "const": "direction",
+            "title": "Op",
+            "type": "string"
+          },
+          "tolerance": {
+            "default": 35,
+            "maximum": 180.0,
+            "minimum": 1.0,
+            "title": "Tolerance",
+            "type": "number"
+          },
+          "window_ms": {
+            "default": 1000,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Window Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "degrees"
+        ],
+        "title": "Direction",
+        "type": "object"
+      },
+      "EventPort": {
+        "additionalProperties": false,
+        "properties": {
+          "above": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Above"
+          },
+          "below": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Below"
+          },
+          "binding": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Binding",
+            "type": "string"
+          },
+          "graph": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Graph",
+            "type": "string"
+          },
+          "source": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Source",
+            "type": "string"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "transitions": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Transitions",
+            "type": "array"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "maxLength": 24,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          }
+        },
+        "required": [
+          "graph",
+          "source",
+          "binding"
+        ],
+        "title": "EventPort",
+        "type": "object"
+      },
+      "Fall": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "drop": {
+            "default": 0.13,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Drop",
+            "type": "number"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "const": "fall",
+            "title": "Op",
+            "type": "string"
+          },
+          "pose": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Pose",
+            "type": "string"
+          },
+          "require_transition": {
+            "default": true,
+            "title": "Require Transition",
+            "type": "boolean"
+          },
+          "visibility": {
+            "default": 0.35,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Visibility",
+            "type": "number"
+          },
+          "window_ms": {
+            "default": 1300,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Window Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "pose"
+        ],
+        "title": "Fall",
+        "type": "object"
+      },
+      "FleetInstance": {
+        "additionalProperties": false,
+        "description": "Compose independently parameterized single-camera templates in one native graph.",
+        "properties": {
+          "cameras": {
+            "maxProperties": 64,
+            "minProperties": 1,
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+                "$ref": "#/components/schemas/Instance"
+              }
+            },
+            "title": "Cameras",
+            "type": "object"
+          },
+          "graph": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Graph",
+            "type": "string"
+          },
+          "live_slots": {
+            "default": 0,
+            "maximum": 64.0,
+            "minimum": 0.0,
+            "title": "Live Slots",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "graph",
+          "cameras"
+        ],
+        "title": "FleetInstance",
+        "type": "object"
+      },
+      "Gate": {
+        "additionalProperties": false,
+        "description": "Keep track identity when conditioning it on scene-level predicates.",
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "const": "gate",
+            "title": "Op",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "op"
+        ],
+        "title": "Gate",
+        "type": "object"
+      },
+      "Gesture": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "smoking",
+              "phone"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "model": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Model",
+            "type": "string"
+          },
+          "op": {
+            "const": "gesture",
+            "title": "Op",
+            "type": "string"
+          },
+          "pose": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Pose",
+            "type": "string"
+          },
+          "score": {
+            "default": 0.45,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score",
+            "type": "number"
+          },
+          "visibility": {
+            "default": 0.35,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Visibility",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "model",
+          "pose",
+          "label",
+          "action"
+        ],
+        "title": "Gesture",
+        "type": "object"
+      },
+      "Graph": {
+        "additionalProperties": false,
+        "properties": {
+          "api": {
+            "const": "aistation/v4",
+            "default": "aistation/v4",
+            "title": "Api",
+            "type": "string"
+          },
+          "bindings": {
+            "items": {
+              "$ref": "#/components/schemas/Binding"
+            },
+            "maxItems": 512,
+            "minItems": 1,
+            "title": "Bindings",
+            "type": "array"
+          },
+          "gpu": {
+            "default": 0,
+            "maximum": 63.0,
+            "minimum": 0.0,
+            "title": "Gpu",
+            "type": "integer"
+          },
+          "graph": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Graph",
+            "type": "string"
+          },
+          "instance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Instance"
+              },
+              {
+                "$ref": "#/components/schemas/FleetInstance"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/Placement"
+            },
+            "maxItems": 24,
+            "title": "Models",
+            "type": "array"
+          },
+          "nodes": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "all": "#/components/schemas/Join",
+                  "any": "#/components/schemas/Join",
+                  "associate": "#/components/schemas/Associate",
+                  "attribute": "#/components/schemas/Attribute",
+                  "behavior": "#/components/schemas/CustomBehavior",
+                  "climb": "#/components/schemas/Climb",
+                  "clusters": "#/components/schemas/Cluster",
+                  "compare": "#/components/schemas/Compare",
+                  "conflict": "#/components/schemas/Join",
+                  "count": "#/components/schemas/Count",
+                  "cross": "#/components/schemas/Cross",
+                  "device": "#/components/schemas/Reading",
+                  "direction": "#/components/schemas/Direction",
+                  "extension": "#/components/schemas/NativePlugin",
+                  "fall": "#/components/schemas/Fall",
+                  "gate": "#/components/schemas/Gate",
+                  "gesture": "#/components/schemas/Gesture",
+                  "heartbeat": "#/components/schemas/Health",
+                  "hold": "#/components/schemas/Hold",
+                  "inside": "#/components/schemas/Inside",
+                  "inspect": "#/components/schemas/Inspect",
+                  "not": "#/components/schemas/Join",
+                  "objects": "#/components/schemas/Objects",
+                  "occupancy": "#/components/schemas/Occupancy",
+                  "quality": "#/components/schemas/QualityNode",
+                  "reading": "#/components/schemas/Reading",
+                  "roi": "#/components/schemas/RoiResult",
+                  "sequence": "#/components/schemas/Sequence",
+                  "state_is": "#/components/schemas/StateIs",
+                  "stationary": "#/components/schemas/Stationary"
+                },
+                "propertyName": "op"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Objects"
+                },
+                {
+                  "$ref": "#/components/schemas/Inside"
+                },
+                {
+                  "$ref": "#/components/schemas/Cross"
+                },
+                {
+                  "$ref": "#/components/schemas/Direction"
+                },
+                {
+                  "$ref": "#/components/schemas/Stationary"
+                },
+                {
+                  "$ref": "#/components/schemas/Associate"
+                },
+                {
+                  "$ref": "#/components/schemas/Cluster"
+                },
+                {
+                  "$ref": "#/components/schemas/Attribute"
+                },
+                {
+                  "$ref": "#/components/schemas/Gesture"
+                },
+                {
+                  "$ref": "#/components/schemas/Fall"
+                },
+                {
+                  "$ref": "#/components/schemas/Climb"
+                },
+                {
+                  "$ref": "#/components/schemas/Occupancy"
+                },
+                {
+                  "$ref": "#/components/schemas/Count"
+                },
+                {
+                  "$ref": "#/components/schemas/Join"
+                },
+                {
+                  "$ref": "#/components/schemas/Hold"
+                },
+                {
+                  "$ref": "#/components/schemas/Sequence"
+                },
+                {
+                  "$ref": "#/components/schemas/QualityNode"
+                },
+                {
+                  "$ref": "#/components/schemas/Health"
+                },
+                {
+                  "$ref": "#/components/schemas/Reading"
+                },
+                {
+                  "$ref": "#/components/schemas/Compare"
+                },
+                {
+                  "$ref": "#/components/schemas/StateIs"
+                },
+                {
+                  "$ref": "#/components/schemas/Gate"
+                },
+                {
+                  "$ref": "#/components/schemas/RoiResult"
+                },
+                {
+                  "$ref": "#/components/schemas/NativePlugin"
+                },
+                {
+                  "$ref": "#/components/schemas/CustomBehavior"
+                },
+                {
+                  "$ref": "#/components/schemas/Inspect"
+                }
+              ]
+            },
+            "maxItems": 256,
+            "minItems": 1,
+            "title": "Nodes",
+            "type": "array"
+          },
+          "pipeline": {
+            "$ref": "#/components/schemas/Pipeline"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/PointConfig"
+            },
+            "maxItems": 128,
+            "title": "Points",
+            "type": "array"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "title": "Sources",
+            "type": "array"
+          },
+          "test": {
+            "default": true,
+            "title": "Test",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "graph",
+          "sources",
+          "nodes",
+          "bindings"
+        ],
+        "title": "Graph",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Health": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "const": "heartbeat",
+            "title": "Op",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "op"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "Hold": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "hits": {
+            "default": 1,
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Hits",
+            "type": "integer"
+          },
+          "hold_ms": {
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Hold Ms",
+            "type": "integer"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "const": "hold",
+            "title": "Op",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "hold_ms"
+        ],
+        "title": "Hold",
+        "type": "object"
+      },
+      "Inside": {
+        "additionalProperties": false,
+        "properties": {
+          "anchor": {
+            "default": "foot",
+            "enum": [
+              "foot",
+              "center"
+            ],
+            "title": "Anchor",
+            "type": "string"
+          },
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "exclude": {
+            "items": {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              "maxItems": 128,
+              "minItems": 3,
+              "type": "array"
+            },
+            "maxItems": 16,
+            "title": "Exclude",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "const": "inside",
+            "title": "Op",
+            "type": "string"
+          },
+          "zone": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "maxItems": 128,
+            "minItems": 3,
+            "title": "Zone",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "zone"
+        ],
+        "title": "Inside",
+        "type": "object"
+      },
+      "Inspect": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "const": "inspect",
+            "title": "Op",
+            "type": "string"
+          },
+          "prompt": {
+            "default": "scene",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Prompt",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "op"
+        ],
+        "title": "Inspect",
+        "type": "object"
+      },
+      "Instance": {
+        "additionalProperties": false,
+        "properties": {
+          "graph": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Graph",
+            "type": "string"
+          },
+          "providers": {
+            "maxProperties": 24,
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+                "$ref": "#/components/schemas/Provider"
+              }
+            },
+            "title": "Providers",
+            "type": "object"
+          },
+          "template": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "values": {
+            "maxProperties": 64,
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {}
+            },
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "required": [
+          "template",
+          "graph"
+        ],
+        "title": "Instance",
+        "type": "object"
+      },
+      "Invocation": {
+        "additionalProperties": false,
+        "properties": {
+          "params": {
+            "maxProperties": 64,
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {}
+            },
+            "title": "Params",
+            "type": "object"
+          },
+          "plugin": {
+            "$ref": "#/components/schemas/Ref"
+          }
+        },
+        "required": [
+          "plugin"
+        ],
+        "title": "Invocation",
+        "type": "object"
+      },
+      "Join": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "enum": [
+              "all",
+              "any",
+              "conflict",
+              "not"
+            ],
+            "title": "Op",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "op"
+        ],
+        "title": "Join",
+        "type": "object"
+      },
+      "Limits": {
+        "additionalProperties": false,
+        "properties": {
+          "high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High"
+          },
+          "hysteresis": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Hysteresis",
+            "type": "number"
+          },
+          "jump": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jump"
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
+          },
+          "stale_ms": {
+            "default": 60000,
+            "maximum": 86400000.0,
+            "minimum": 100.0,
+            "title": "Stale Ms",
+            "type": "integer"
+          },
+          "unreadable_ms": {
+            "default": 3000,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Unreadable Ms",
+            "type": "integer"
+          }
+        },
+        "title": "Limits",
+        "type": "object"
+      },
+      "ModelAsset": {
+        "additionalProperties": false,
+        "properties": {
+          "build_sha": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Build Sha"
+          },
+          "capabilities": {
+            "maxProperties": 64,
+            "minProperties": 1,
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+                "type": "string"
+              }
+            },
+            "title": "Capabilities",
+            "type": "object"
+          },
+          "dataset": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Ref"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": {
+            "default": "",
+            "maxLength": 1024,
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "const": "model",
+            "default": "model",
+            "title": "Kind",
+            "type": "string"
+          },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "source to canonical label",
+            "maxProperties": 2048,
+            "title": "Labels",
+            "type": "object"
+          },
+          "metrics": {
+            "maxProperties": 128,
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+                "type": "number"
+              }
+            },
+            "title": "Metrics",
+            "type": "object"
+          },
+          "title": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "training": {
+            "default": "",
+            "maxLength": 512,
+            "title": "Training",
+            "type": "string"
+          },
+          "variants": {
+            "maxProperties": 32,
+            "minProperties": 1,
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              }
+            },
+            "title": "Variants",
+            "type": "object"
+          },
+          "version": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "title",
+          "variants",
+          "capabilities"
+        ],
+        "title": "ModelAsset",
+        "type": "object"
+      },
+      "NativePlugin": {
+        "additionalProperties": false,
+        "properties": {
+          "call": {
+            "$ref": "#/components/schemas/Invocation"
+          },
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "const": "extension",
+            "title": "Op",
+            "type": "string"
+          },
+          "pose": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pose"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "call"
+        ],
+        "title": "NativePlugin",
+        "type": "object"
+      },
+      "ObjectSelector": {
+        "additionalProperties": false,
+        "description": "Crop primary tracks or an unambiguous child detection. Keep the root identity.",
+        "properties": {
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "title": "Labels",
+            "type": "array"
+          },
+          "min_height": {
+            "default": 8,
+            "maximum": 4096.0,
+            "minimum": 1.0,
+            "title": "Min Height",
+            "type": "integer"
+          },
+          "min_score": {
+            "default": 0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Min Score",
+            "type": "number"
+          },
+          "min_width": {
+            "default": 8,
+            "maximum": 4096.0,
+            "minimum": 1.0,
+            "title": "Min Width",
+            "type": "integer"
+          },
+          "via": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Upstream object detector. Omit to select primary tracks.",
+            "title": "Via"
+          },
+          "window": {
+            "default": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              }
+            ],
+            "title": "Window",
+            "type": "array"
+          }
+        },
+        "required": [
+          "labels"
+        ],
+        "title": "ObjectSelector",
+        "type": "object"
+      },
+      "Objects": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "title": "Labels",
+            "type": "array"
+          },
+          "min_height": {
+            "default": 0.01,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Min Height",
+            "type": "number"
+          },
+          "model": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Model",
+            "type": "string"
+          },
+          "op": {
+            "const": "objects",
+            "title": "Op",
+            "type": "string"
+          },
+          "score": {
+            "default": 0.4,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "model",
+          "labels"
+        ],
+        "title": "Objects",
+        "type": "object"
+      },
+      "Occupancy": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "fraction": {
+            "default": 0.25,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Fraction",
+            "type": "number"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "const": "occupancy",
+            "title": "Op",
+            "type": "string"
+          },
+          "zone": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "maxItems": 128,
+            "minItems": 3,
+            "title": "Zone",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "zone"
+        ],
+        "title": "Occupancy",
+        "type": "object"
+      },
+      "Parameter": {
+        "additionalProperties": false,
+        "properties": {
+          "choices": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 128,
+            "title": "Choices",
+            "type": "array"
+          },
+          "default": {
+            "title": "Default"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 512,
+            "title": "Description",
+            "type": "string"
+          },
+          "maximum": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maximum"
+          },
+          "minimum": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum"
+          },
+          "title": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "integer",
+              "number",
+              "boolean",
+              "string",
+              "name",
+              "polygon",
+              "line",
+              "box",
+              "strings"
+            ],
+            "title": "Type",
+            "type": "string"
+          },
+          "unit": {
+            "default": "",
+            "maxLength": 32,
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "title"
+        ],
+        "title": "Parameter",
+        "type": "object"
+      },
+      "Pipeline": {
+        "additionalProperties": false,
+        "properties": {
+          "budget_mb": {
+            "default": 3072,
+            "maximum": 65536.0,
+            "minimum": 128.0,
+            "title": "Budget Mb",
+            "type": "integer"
+          },
+          "latency_ms": {
+            "default": 200,
+            "maximum": 60000.0,
+            "minimum": 0.0,
+            "title": "Latency Ms",
+            "type": "integer"
+          },
+          "live_slots": {
+            "default": 0,
+            "description": "Reserve tracker capacity for in-place RTSP source changes. Zero uses a fixed source set.",
+            "maximum": 64.0,
+            "minimum": 0.0,
+            "title": "Live Slots",
+            "type": "integer"
+          },
+          "post_sec": {
+            "default": 8,
+            "maximum": 180.0,
+            "minimum": 1.0,
+            "title": "Post Sec",
+            "type": "integer"
+          },
+          "pre_sec": {
+            "default": 6,
+            "maximum": 90.0,
+            "minimum": 0.0,
+            "title": "Pre Sec",
+            "type": "integer"
+          },
+          "queue": {
+            "default": 4,
+            "maximum": 64.0,
+            "minimum": 1.0,
+            "title": "Queue",
+            "type": "integer"
+          },
+          "surface": {
+            "default": "nv12",
+            "enum": [
+              "nv12",
+              "rgba"
+            ],
+            "title": "Surface",
+            "type": "string"
+          },
+          "timeout_us": {
+            "default": 40000,
+            "maximum": 500000.0,
+            "minimum": 1000.0,
+            "title": "Timeout Us",
+            "type": "integer"
+          },
+          "trace": {
+            "default": false,
+            "title": "Trace",
+            "type": "boolean"
+          },
+          "tracker": {
+            "default": "nvdcf",
+            "enum": [
+              "nvdcf",
+              "nvsort",
+              "iou",
+              "off"
+            ],
+            "title": "Tracker",
+            "type": "string"
+          }
+        },
+        "title": "Pipeline",
+        "type": "object"
+      },
+      "Placement": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artifact"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 16,
+            "maximum": 128.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "margin": {
+            "default": 0.1,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Margin",
+            "type": "number"
+          },
+          "mode": {
+            "enum": [
+              "primary",
+              "frame",
+              "person",
+              "object",
+              "field"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Provider"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "selector": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ObjectSelector"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "mode"
+        ],
+        "title": "Placement",
+        "type": "object"
+      },
+      "Plugin": {
+        "additionalProperties": false,
+        "properties": {
+          "abi": {
+            "const": "ais-extension/1",
+            "title": "Abi",
+            "type": "string"
+          },
+          "binary_sha": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Binary Sha",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 1024,
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "input": {
+            "enum": [
+              "track",
+              "scene",
+              "rgb"
+            ],
+            "title": "Input",
+            "type": "string"
+          },
+          "kind": {
+            "const": "plugin",
+            "default": "plugin",
+            "title": "Kind",
+            "type": "string"
+          },
+          "max_items": {
+            "default": 64,
+            "maximum": 128.0,
+            "minimum": 1.0,
+            "title": "Max Items",
+            "type": "integer"
+          },
+          "output": {
+            "enum": [
+              "predicate",
+              "measurement",
+              "state"
+            ],
+            "title": "Output",
+            "type": "string"
+          },
+          "parameters": {
+            "maxProperties": 64,
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+                "$ref": "#/components/schemas/Parameter"
+              }
+            },
+            "title": "Parameters",
+            "type": "object"
+          },
+          "requires_pose": {
+            "default": false,
+            "title": "Requires Pose",
+            "type": "boolean"
+          },
+          "timeout_ms": {
+            "default": 25,
+            "maximum": 250.0,
+            "minimum": 1.0,
+            "title": "Timeout Ms",
+            "type": "integer"
+          },
+          "title": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "title",
+          "abi",
+          "binary_sha",
+          "input",
+          "output"
+        ],
+        "title": "Plugin",
+        "type": "object"
+      },
+      "PointConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "analog": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Analog"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "anchors": {
+            "items": {
+              "$ref": "#/components/schemas/Anchor"
+            },
+            "maxItems": 8,
+            "title": "Anchors",
+            "type": "array"
+          },
+          "correlation": {
+            "default": 0.78,
+            "maximum": 1.0,
+            "minimum": 0.5,
+            "title": "Correlation",
+            "type": "number"
+          },
+          "device": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Device"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "digital": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digital"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "extension": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Invocation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "height": {
+            "maximum": 1024.0,
+            "minimum": 24.0,
+            "title": "Height",
+            "type": "integer"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "analog",
+              "digital",
+              "lamp",
+              "valve",
+              "surface",
+              "extension"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "locator": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locator"
+          },
+          "match_iou": {
+            "default": 0.6,
+            "maximum": 1.0,
+            "minimum": 0.25,
+            "title": "Match Iou",
+            "type": "number"
+          },
+          "max_shift": {
+            "default": 5,
+            "maximum": 24.0,
+            "minimum": 0.0,
+            "title": "Max Shift",
+            "type": "integer"
+          },
+          "maximum": {
+            "default": 1000000000000.0,
+            "title": "Maximum",
+            "type": "number"
+          },
+          "minimum": {
+            "default": -1000000000000.0,
+            "title": "Minimum",
+            "type": "number"
+          },
+          "output": {
+            "anyOf": [
+              {
+                "enum": [
+                  "measurement",
+                  "state"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output"
+          },
+          "quad": {
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  },
+                  {
+                    "maximum": 1.0,
+                    "minimum": 0.0,
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              }
+            ],
+            "title": "Quad",
+            "type": "array"
+          },
+          "scale": {
+            "default": 1,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1000000000.0,
+            "title": "Scale",
+            "type": "number"
+          },
+          "source": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Source",
+            "type": "string"
+          },
+          "unit": {
+            "maxLength": 24,
+            "title": "Unit",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Version",
+            "type": "string"
+          },
+          "width": {
+            "maximum": 1024.0,
+            "minimum": 32.0,
+            "title": "Width",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "source",
+          "kind",
+          "quad",
+          "width",
+          "height",
+          "unit"
+        ],
+        "title": "PointConfig",
+        "type": "object"
+      },
+      "Prompt": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "default": "",
+            "maxLength": 1024,
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "instruction": {
+            "maxLength": 3000,
+            "minLength": 1,
+            "title": "Instruction",
+            "type": "string"
+          },
+          "kind": {
+            "const": "prompt",
+            "default": "prompt",
+            "title": "Kind",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "title",
+          "instruction"
+        ],
+        "title": "Prompt",
+        "type": "object"
+      },
+      "Provider": {
+        "additionalProperties": false,
+        "properties": {
+          "capability": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Capability",
+            "type": "string"
+          },
+          "contract": {
+            "default": "1",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Contract",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "variant": {
+            "default": "default",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Variant",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "capability"
+        ],
+        "title": "Provider",
+        "type": "object"
+      },
+      "Quality": {
+        "additionalProperties": false,
+        "properties": {
+          "bright": {
+            "default": 245,
+            "maximum": 255.0,
+            "minimum": 128.0,
+            "title": "Bright",
+            "type": "number"
+          },
+          "contrast": {
+            "default": 6,
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Contrast",
+            "type": "number"
+          },
+          "dark": {
+            "default": 14,
+            "maximum": 128.0,
+            "minimum": 0.0,
+            "title": "Dark",
+            "type": "number"
+          },
+          "freeze_diff": {
+            "default": 0.05,
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Freeze Diff",
+            "type": "number"
+          },
+          "freeze_ms": {
+            "default": 5000,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Freeze Ms",
+            "type": "integer"
+          },
+          "sharpness": {
+            "default": 4,
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Sharpness",
+            "type": "number"
+          },
+          "shift_px": {
+            "default": 0,
+            "maximum": 16.0,
+            "minimum": 0.0,
+            "title": "Shift Px",
+            "type": "integer"
+          },
+          "static": {
+            "default": false,
+            "title": "Static",
+            "type": "boolean"
+          }
+        },
+        "title": "Quality",
+        "type": "object"
+      },
+      "QualityNode": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "const": "quality",
+            "title": "Op",
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "enum": [
+                "dark",
+                "bright",
+                "blur",
+                "obscured",
+                "freeze",
+                "shift",
+                "timestamp",
+                "decode"
+              ],
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "op"
+        ],
+        "title": "QualityNode",
+        "type": "object"
+      },
+      "Reading": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "enum": [
+              "reading",
+              "device"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "point": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Point",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "point"
+        ],
+        "title": "Reading",
+        "type": "object"
+      },
+      "Ref": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "title": "Ref",
+        "type": "object"
+      },
+      "Review": {
+        "additionalProperties": false,
+        "properties": {
+          "task": {
+            "default": "event",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Task",
+            "type": "string"
+          }
+        },
+        "title": "Review",
+        "type": "object"
+      },
+      "ReviewPolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "after_frames": {
+            "default": 0,
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "After Frames",
+            "type": "integer"
+          },
+          "before_frames": {
+            "default": 3,
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Before Frames",
+            "type": "integer"
+          },
+          "cooldown_ms": {
+            "default": 0,
+            "maximum": 3600000.0,
+            "minimum": 0.0,
+            "title": "Cooldown Ms",
+            "type": "integer"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 1024,
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "const": "review",
+            "default": "review",
+            "title": "Kind",
+            "type": "string"
+          },
+          "max_per_minute": {
+            "default": 10,
+            "maximum": 600.0,
+            "minimum": 1.0,
+            "title": "Max Per Minute",
+            "type": "integer"
+          },
+          "max_score": {
+            "default": 1,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Max Score",
+            "type": "number"
+          },
+          "min_score": {
+            "default": 0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Min Score",
+            "type": "number"
+          },
+          "prompt": {
+            "$ref": "#/components/schemas/Ref"
+          },
+          "sample_rate": {
+            "default": 0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Sample Rate",
+            "type": "number"
+          },
+          "spacing_ms": {
+            "default": 500,
+            "maximum": 1500.0,
+            "minimum": 100.0,
+            "title": "Spacing Ms",
+            "type": "integer"
+          },
+          "timeout_ms": {
+            "default": 10000,
+            "maximum": 60000.0,
+            "minimum": 100.0,
+            "title": "Timeout Ms",
+            "type": "integer"
+          },
+          "title": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "triggers": {
+            "items": {
+              "enum": [
+                "always",
+                "manual",
+                "confidence",
+                "conflict",
+                "sample",
+                "change",
+                "jump",
+                "inspection"
+              ],
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Triggers",
+            "type": "array"
+          },
+          "version": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Version",
+            "type": "string"
+          },
+          "vlm": {
+            "$ref": "#/components/schemas/Ref"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "title",
+          "prompt",
+          "vlm",
+          "triggers"
+        ],
+        "title": "ReviewPolicy",
+        "type": "object"
+      },
+      "Revision": {
+        "additionalProperties": false,
+        "properties": {
+          "expected": {
+            "exclusiveMaximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Expected",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "expected"
+        ],
+        "title": "Revision",
+        "type": "object"
+      },
+      "RoiResult": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "model": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Model",
+            "type": "string"
+          },
+          "op": {
+            "const": "roi",
+            "title": "Op",
+            "type": "string"
+          },
+          "score": {
+            "default": 0.5,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score",
+            "type": "number"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "model"
+        ],
+        "title": "RoiResult",
+        "type": "object"
+      },
+      "Rollback": {
+        "additionalProperties": false,
+        "properties": {
+          "expected": {
+            "exclusiveMaximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Expected",
+            "type": "integer"
+          },
+          "require_in_place": {
+            "default": false,
+            "title": "Require In Place",
+            "type": "boolean"
+          },
+          "revision": {
+            "exclusiveMaximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "expected",
+          "revision"
+        ],
+        "title": "Rollback",
+        "type": "object"
+      },
+      "Rollout": {
+        "additionalProperties": false,
+        "properties": {
+          "groups": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/Target"
+              },
+              "maxItems": 16,
+              "minItems": 1,
+              "type": "array"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Groups",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "max_drops": {
+            "default": 0,
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Max Drops",
+            "type": "integer"
+          },
+          "max_p95_ms": {
+            "default": 1000,
+            "maximum": 60000.0,
+            "minimum": 1.0,
+            "title": "Max P95 Ms",
+            "type": "integer"
+          },
+          "min_frames_per_source": {
+            "default": 10,
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Min Frames Per Source",
+            "type": "integer"
+          },
+          "observe_ms": {
+            "default": 5000,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Observe Ms",
+            "type": "integer"
+          },
+          "placement": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Placement",
+            "type": "string"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/Provider"
+          },
+          "readiness_timeout_ms": {
+            "default": 90000,
+            "maximum": 86400000.0,
+            "minimum": 1000.0,
+            "title": "Readiness Timeout Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "placement",
+          "provider",
+          "groups"
+        ],
+        "title": "Rollout",
+        "type": "object"
+      },
+      "Sequence": {
+        "additionalProperties": false,
+        "properties": {
+          "departure_hits": {
+            "default": 2,
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Departure Hits",
+            "type": "integer"
+          },
+          "departure_step": {
+            "default": false,
+            "title": "Departure Step",
+            "type": "boolean"
+          },
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "const": "sequence",
+            "title": "Op",
+            "type": "string"
+          },
+          "same_actor": {
+            "default": false,
+            "title": "Same Actor",
+            "type": "boolean"
+          },
+          "timeout_ms": {
+            "default": 120000,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Timeout Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "op"
+        ],
+        "title": "Sequence",
+        "type": "object"
+      },
+      "Slot": {
+        "additionalProperties": false,
+        "properties": {
+          "capability": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Capability",
+            "type": "string"
+          },
+          "contract": {
+            "default": "1",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Contract",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 128,
+            "title": "Labels",
+            "type": "array"
+          }
+        },
+        "required": [
+          "capability"
+        ],
+        "title": "Slot",
+        "type": "object"
+      },
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "loop": {
+            "default": false,
+            "title": "Loop",
+            "type": "boolean"
+          },
+          "quality": {
+            "$ref": "#/components/schemas/Quality"
+          },
+          "ref": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Ref",
+            "type": "string"
+          },
+          "silence_ms": {
+            "default": 5000,
+            "maximum": 600000.0,
+            "minimum": 500.0,
+            "title": "Silence Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "ref"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
+      "StateIs": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "max_age_ms": {
+            "default": 0,
+            "maximum": 86400000.0,
+            "minimum": 0.0,
+            "title": "Max Age Ms",
+            "type": "integer"
+          },
+          "op": {
+            "const": "state_is",
+            "title": "Op",
+            "type": "string"
+          },
+          "states": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "title": "States",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "states"
+        ],
+        "title": "StateIs",
+        "type": "object"
+      },
+      "Stationary": {
+        "additionalProperties": false,
+        "properties": {
+          "deps": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Deps",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "const": "stationary",
+            "title": "Op",
+            "type": "string"
+          },
+          "radius": {
+            "default": 0.02,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Radius",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "op"
+        ],
+        "title": "Stationary",
+        "type": "object"
+      },
+      "Step": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "advance",
+              "rollback",
+              "finalize"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "expected": {
+            "exclusiveMaximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Expected",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected",
+          "action",
+          "reason"
+        ],
+        "title": "Step",
+        "type": "object"
+      },
+      "Target": {
+        "additionalProperties": false,
+        "properties": {
+          "expected": {
+            "exclusiveMaximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Expected",
+            "type": "integer"
+          },
+          "graph": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Graph",
+            "type": "string"
+          }
+        },
+        "required": [
+          "graph",
+          "expected"
+        ],
+        "title": "Target",
+        "type": "object"
+      },
+      "Template": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "default": "",
+            "maxLength": 1024,
+            "title": "Description",
+            "type": "string"
+          },
+          "graph": {
+            "additionalProperties": true,
+            "title": "Graph",
+            "type": "object"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "const": "template",
+            "default": "template",
+            "title": "Kind",
+            "type": "string"
+          },
+          "parameters": {
+            "maxProperties": 64,
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+                "$ref": "#/components/schemas/Parameter"
+              }
+            },
+            "title": "Parameters",
+            "type": "object"
+          },
+          "providers": {
+            "maxProperties": 24,
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+                "$ref": "#/components/schemas/Slot"
+              }
+            },
+            "title": "Providers",
+            "type": "object"
+          },
+          "scenes": {
+            "items": {
+              "enum": [
+                "personnel",
+                "instrument",
+                "equipment",
+                "spatial"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Scenes",
+            "type": "array"
+          },
+          "title": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "title",
+          "scenes",
+          "graph"
+        ],
+        "title": "Template",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "VisionModel": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "default": "",
+            "maxLength": 1024,
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "const": "vlm",
+            "default": "vlm",
+            "title": "Kind",
+            "type": "string"
+          },
+          "model": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Model",
+            "type": "string"
+          },
+          "provider": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Provider",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "title",
+          "provider",
+          "model"
+        ],
+        "title": "VisionModel",
+        "type": "object"
+      },
+      "Window": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "maximum": 1440.0,
+            "minimum": 0.0,
+            "title": "End",
+            "type": "integer"
+          },
+          "offset_minutes": {
+            "default": 480,
+            "maximum": 840.0,
+            "minimum": -720.0,
+            "title": "Offset Minutes",
+            "type": "integer"
+          },
+          "start": {
+            "exclusiveMaximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Start",
+            "type": "integer"
+          },
+          "weekdays": {
+            "items": {
+              "maximum": 7.0,
+              "minimum": 1.0,
+              "type": "integer"
+            },
+            "maxItems": 7,
+            "minItems": 1,
+            "title": "Weekdays",
+            "type": "array"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "title": "Window",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "AIStation 场站视频分析",
+    "version": "4.2.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/healthz": {
+      "get": {
+        "operationId": "health_healthz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/readyz": {
+      "get": {
+        "operationId": "ready_readyz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Ready"
+      }
+    },
+    "/v4/capabilities": {
+      "get": {
+        "operationId": "caps_v4_capabilities_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Caps"
+      }
+    },
+    "/v4/catalog": {
+      "get": {
+        "operationId": "listing_v4_catalog_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "After",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Listing"
+      },
+      "post": {
+        "operationId": "register_v4_catalog_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "discriminator": {
+                  "mapping": {
+                    "behavior": "#/components/schemas/Behavior",
+                    "correlation": "#/components/schemas/Correlation",
+                    "dataset": "#/components/schemas/Dataset",
+                    "model": "#/components/schemas/ModelAsset",
+                    "plugin": "#/components/schemas/Plugin",
+                    "prompt": "#/components/schemas/Prompt",
+                    "review": "#/components/schemas/ReviewPolicy",
+                    "template": "#/components/schemas/Template",
+                    "vlm": "#/components/schemas/VisionModel"
+                  },
+                  "propertyName": "kind"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/ModelAsset"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Dataset"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Plugin"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Behavior"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Template"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Prompt"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VisionModel"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ReviewPolicy"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Correlation"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Register"
+      }
+    },
+    "/v4/catalog/{kind}/{name}/{version}": {
+      "get": {
+        "operationId": "detail_v4_catalog__kind___name___version__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "title": "Version",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Detail"
+      }
+    },
+    "/v4/catalog/{kind}/{name}/{version}/transition": {
+      "post": {
+        "operationId": "transition_v4_catalog__kind___name___version__transition_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "title": "Version",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Change"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Transition"
+      }
+    },
+    "/v4/correlations": {
+      "get": {
+        "operationId": "correlations_v4_correlations_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "After",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Correlations"
+      }
+    },
+    "/v4/discovery": {
+      "get": {
+        "operationId": "descriptors_v4_discovery_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "After",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Descriptors"
+      }
+    },
+    "/v4/graphs": {
+      "get": {
+        "operationId": "listing_v4_graphs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Listing"
+      },
+      "post": {
+        "operationId": "apply_v4_graphs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Apply"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Apply"
+      }
+    },
+    "/v4/graphs/{name}": {
+      "get": {
+        "operationId": "status_v4_graphs__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Status"
+      }
+    },
+    "/v4/graphs/{name}/ack": {
+      "post": {
+        "operationId": "ack_v4_graphs__name__ack_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ack"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Ack"
+      }
+    },
+    "/v4/graphs/{name}/events": {
+      "get": {
+        "operationId": "events_v4_graphs__name__events_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "After",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "consumer",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Consumer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Events"
+      }
+    },
+    "/v4/graphs/{name}/events/{event_id}/evidence": {
+      "get": {
+        "operationId": "evidence_v4_graphs__name__events__event_id__evidence_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "event_id",
+            "required": true,
+            "schema": {
+              "title": "Event Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "clip",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Clip",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Evidence"
+      }
+    },
+    "/v4/graphs/{name}/events/{event_id}/provenance": {
+      "get": {
+        "operationId": "lineage_v4_graphs__name__events__event_id__provenance_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "event_id",
+            "required": true,
+            "schema": {
+              "title": "Event Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Lineage"
+      }
+    },
+    "/v4/graphs/{name}/events/{event_id}/reviews": {
+      "get": {
+        "operationId": "reviews_v4_graphs__name__events__event_id__reviews_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "event_id",
+            "required": true,
+            "schema": {
+              "title": "Event Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Reviews"
+      },
+      "post": {
+        "operationId": "review_v4_graphs__name__events__event_id__reviews_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "event_id",
+            "required": true,
+            "schema": {
+              "title": "Event Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Review"
+      }
+    },
+    "/v4/graphs/{name}/instruments": {
+      "get": {
+        "operationId": "instruments_v4_graphs__name__instruments_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Instruments"
+      }
+    },
+    "/v4/graphs/{name}/rollback": {
+      "post": {
+        "operationId": "rollback_v4_graphs__name__rollback_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Rollback"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Rollback"
+      }
+    },
+    "/v4/graphs/{name}/stop": {
+      "post": {
+        "operationId": "stop_v4_graphs__name__stop_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Revision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Stop"
+      }
+    },
+    "/v4/graphs/{name}/trace": {
+      "get": {
+        "operationId": "trace_v4_graphs__name__trace_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "title": "After",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Trace"
+      }
+    },
+    "/v4/graphs/{name}/versions": {
+      "get": {
+        "operationId": "versions_v4_graphs__name__versions_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Versions"
+      }
+    },
+    "/v4/graphs/{name}/versions/{revision}": {
+      "get": {
+        "operationId": "spec_v4_graphs__name__versions__revision__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "revision",
+            "required": true,
+            "schema": {
+              "title": "Revision",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Spec"
+      }
+    },
+    "/v4/instances": {
+      "post": {
+        "operationId": "render_v4_instances_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Instance"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FleetInstance"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Render"
+      }
+    },
+    "/v4/metrics": {
+      "get": {
+        "operationId": "metrics_v4_metrics_get",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Metrics"
+      }
+    },
+    "/v4/rollouts": {
+      "get": {
+        "operationId": "list_rollouts_v4_rollouts_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Rollouts"
+      },
+      "post": {
+        "operationId": "preview_rollout_v4_rollouts_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Rollout"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Preview Rollout"
+      }
+    },
+    "/v4/rollouts/{name}": {
+      "get": {
+        "operationId": "inspect_rollout_v4_rollouts__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Inspect Rollout"
+      }
+    },
+    "/v4/rollouts/{name}/steps": {
+      "post": {
+        "operationId": "advance_rollout_v4_rollouts__name__steps_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Step"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Advance Rollout"
+      }
+    },
+    "/v4/validate": {
+      "post": {
+        "operationId": "validate_v4_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Apply"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Validate"
+      }
+    }
+  }
+}

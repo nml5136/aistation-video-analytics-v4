@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# Project-local driver. Nothing is installed globally, and no external service is stopped.
+set -euo pipefail
+umask 077
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+cd "$root"
+export AIS_HOME="${AIS_HOME:-$root/state}" AIS_BUILD="${AIS_BUILD:-$root/build}"
+export PY="${PY:-$root/.venv/bin/python}" B="$AIS_BUILD" PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$root/control:$B/py:$root"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export JOBS="${JOBS:-2}" GST_DEBUG_NO_COLOR=1 USE_NEW_NVSTREAMMUX=yes
+if [[ -z "${AIS_SDK_HOME:-}" && -f .local/sdk-root ]]; then
+    read -r AIS_SDK_HOME < .local/sdk-root
+fi
+if [[ -n "${AIS_SDK_HOME:-}" ]]; then
+    sdk="$AIS_SDK_HOME"
+    [[ -d "$sdk/sys" ]] || { echo 'Missing local SDK, see docs/部署与运维.md' >&2; exit 1; }
+    sys="$sdk/sys"
+    lib="$sys/usr/lib/x86_64-linux-gnu"
+    export DS_ROOT="$sys/opt/nvidia/deepstream/deepstream-9.2" CUDA_HOME="$sys/usr/local/cuda-13.2"
+    export PATH="$sdk/bin:$sys/usr/bin:$sdk/cmake/bin:$PATH"
+    export LD_LIBRARY_PATH="$lib:$lib/openblas-pthread${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    export GST_PLUGIN_PATH="$sdk/plugins"
+    export LIBV4L2_PLUGIN_DIR="$DS_ROOT/lib/libv4l/plugins" GI_TYPELIB_PATH="$lib/girepository-1.0"
+    export PKG_CONFIG_PATH="$lib/pkgconfig:$sys/usr/share/pkgconfig" PKG_CONFIG_SYSROOT_DIR="$sys"
+    export CXX="$sdk/bin/g++" CC="$sdk/bin/gcc" CUDACXX="$CUDA_HOME/bin/nvcc"
+    export CMAKE_ARGS="-DCMAKE_PREFIX_PATH=$sys/usr -DCMAKE_FIND_ROOT_PATH=$sys -DCMAKE_CUDA_HOST_COMPILER=$CXX -DCUDAToolkit_ROOT=$CUDA_HOME -DCMAKE_LIBRARY_PATH=$lib -DCMAKE_INCLUDE_PATH=$sys/usr/include"
+else
+    export DS_ROOT="${DS_ROOT:-/opt/nvidia/deepstream/deepstream-9.2}" CUDA_HOME="${CUDA_HOME:-/usr/local/cuda}"
+    export GST_PLUGIN_PATH="$DS_ROOT/lib/gst-plugins${GST_PLUGIN_PATH:+:$GST_PLUGIN_PATH}"
+fi
+export PATH="$root/.venv/bin:$CUDA_HOME/bin:$DS_ROOT/bin:/usr/src/tensorrt/bin:$PATH"
+if [[ -n "${sys:-}" ]]; then export PATH="$sys/usr/src/tensorrt/bin:$PATH"; fi
+export LD_LIBRARY_PATH="$DS_ROOT/lib:$CUDA_HOME/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export XDG_CACHE_HOME="${AIS_CACHE:-$root/.cache}" GST_REGISTRY="${AIS_CACHE:-$root/.cache}/gst-9.2.bin"
+export CUDA_CACHE_PATH="$XDG_CACHE_HOME/cuda"
+mkdir -p "$CUDA_CACHE_PATH"
+if [[ -z "${AIS_ONNX_INDEX:-}" && -r .local/onnx-index.json ]]; then
+    export AIS_ONNX_INDEX="$root/.local/onnx-index.json"
+fi
+task="${1:-help}"
+if (( $# > 0 )); then shift; fi
+case "$task" in
+    deps|rpc|build|plugins|check|core|test|gpu|sanitize|portable|lint) exec make "$task" "$@" ;;
+    probe|once|serve|warmup) exec "$B/ais-node" "$task" "$@" ;;
+    start) exec "$PY" -m aistation.run "$@" ;;
+    api) exec "$PY" -m aistation.api "$@" ;;
+    pack) exec "$PY" -m aistation.pack "$@" ;;
+    reviewer) exec "$PY" -m aistation.reviewer "$@" ;;
+    demo) exec "$PY" -m tools.demo "$@" ;;
+    tool) name="${1:?supply a tools module}"; shift; exec "$PY" -m "tools.$name" "$@" ;;
+    pytest) exec "$PY" -m pytest "$@" ;;
+    cli) exec "$PY" -m aistation.cli "$@" ;;
+    help|-h|--help)
+        cat <<'USAGE'
+AIStation V4.2 · DeepStream 9.2
+  ./station deps           install the frozen Python environment
+  ./station build          compile the C++/CUDA node and gRPC bindings
+  ./station plugins        build standalone examples without DeepStream or CUDA
+  ./station probe          verify the DeepStream plugins and GPU
+  ./station check          build, native tests and portable tests
+  ./station portable       core and rules without DeepStream
+  ./station sanitize       ASan + UBSan portable core and replay tests
+  ./station lint           Python lint and format verification
+  ./station pytest -q      entire suite (requires model artifacts + ONNX index)
+  ./station demo           isolated end-to-end synthetic panel test
+  ./station tool gate_demo SDK street video with 4 TensorRT engines
+  ./station tool fleet_demo two live RTSP sources, policy change and rollback
+  ./station tool area_demo four-scene graph, registered plugins and model, GPU replay
+  ./station tool verify_v42 --help  regression, paired benchmark and RTSP qualification
+  ./station tool shadow -h compare two model bindings on the same source offline
+  ./station tool source_package     create a checked source-only archive in output/
+  ./station start          foreground node + loopback API, Ctrl+C to stop
+  ./station cli --help     local registry, instances, release and graph commands
+  ./station cli import-model -h     archive and build a reviewed ONNX
+  ./station cli install-plugin -h   verify a reviewed native extension
+  ./station pack --help    build an immutable TensorRT bundle
+  ./station reviewer -h    optional asynchronous VLM process
+USAGE
+        ;;
+    *) echo "Unknown command $task. Run ./station help" >&2; exit 2 ;;
+esac

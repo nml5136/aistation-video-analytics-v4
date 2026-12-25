@@ -1,0 +1,52 @@
+api: aistation/v4
+graph: gate
+test: true
+gpu: 0
+pipeline:
+  tracker: nvdcf
+  surface: nv12
+  timeout_us: 40000
+  queue: 4
+  trace: true
+sources:
+  - id: gate
+    ref: gate-entry
+models:
+  - id: scene
+    artifact: "@scene"
+    mode: primary
+nodes:
+  - {id: people, op: objects, model: scene, labels: [person], score: 0.40}
+  - id: process
+    op: inside
+    deps: [people]
+    zone: [[0.04, 0.20], [0.95, 0.20], [0.95, 0.96], [0.04, 0.96]]
+    exclude: [[[0.04, 0.20], [0.20, 0.20], [0.20, 0.35], [0.04, 0.35]]]
+  - {id: crossing, op: cross, deps: [people], line: [[0.5, 0.25], [0.5, 0.92]], band: 0.006, distance: 0.02, rearm: 0.04, dedup_ms: 1000}
+  - {id: east, op: direction, deps: [process], degrees: 0, tolerance: 45, distance: 0.08, window_ms: 1000}
+  - {id: crowd, op: count, deps: [process], at_least: 3}
+  - {id: empty, op: count, deps: [process], at_least: 0, at_most: 0}
+  - {id: vehicles, op: objects, model: scene, labels: [car, truck, bus], score: 0.45}
+  - {id: no_parking, op: inside, deps: [vehicles], zone: [[0.12, 0.25], [0.86, 0.25], [0.86, 0.88], [0.12, 0.88]]}
+  - {id: stopped, op: stationary, deps: [no_parking], radius: 0.015}
+  - {id: bad_image, op: quality}
+  - {id: offline, op: heartbeat}
+bindings:
+  - {id: enter, code: V01, source: gate, root: process, hits: 5, hold_ms: 800, max_gap_ms: 300, recover_ms: 2000}
+  - {id: cross, code: V02a, source: gate, root: crossing, mode: pulse, cooldown_ms: 1000, max_gap_ms: 300}
+  - {id: count, code: V02b, source: gate, root: crossing, mode: counter, evidence: false, max_gap_ms: 300}
+  - {id: direction, code: V02c, source: gate, root: east, hold_ms: 400, recover_ms: 800}
+  - {id: dwell, code: V03a, source: gate, root: process, hold_ms: 5000, recover_ms: 2000}
+  - {id: crowd, code: V03b, source: gate, root: crowd, hold_ms: 800, recover_ms: 1500}
+  - id: duty
+    code: V04
+    source: gate
+    root: empty
+    hold_ms: 6000
+    recover_ms: 600
+    schedule: [{start: 0, end: 1440, offset_minutes: 480}]
+  - {id: quality, code: V08a, source: gate, root: bad_image, hits: 3, recover_hits: 3}
+  - {id: health, code: V08b, source: gate, root: offline, mode: health, evidence: false}
+  - {id: vehicle, code: X05, source: gate, root: no_parking, hold_ms: 800, recover_ms: 1200}
+  - {id: stop, code: X06, source: gate, root: stopped, hold_ms: 30000, recover_ms: 1500}
+

@@ -1,0 +1,5 @@
+kind: prompt
+id: meter.review
+title: 仪表读数异常复核
+version: 1.0.0
+instruction: 请检查多帧表盘是否被遮挡，指针位置是否明显变动。无法区分仪表身份、单位或刻度时返回 UNCERTAIN，禁止推测读数。

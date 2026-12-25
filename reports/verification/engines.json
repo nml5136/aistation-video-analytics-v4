@@ -1,0 +1,149 @@
+[
+  {
+    "id": "dfine-n",
+    "artifact": "644c687807ab131968654688a9414dabfcdbbdc3e45a5cbceb59c7121a6f38c3",
+    "parity": {
+      "batches": 1,
+      "max_error": 0.0,
+      "reference": "onnx-cpu-vs-projected-onnx-cpu"
+    },
+    "batch": 1,
+    "precision": "fp16",
+    "family": "dfine",
+    "version": "1.0.0",
+    "preprocess": "rgb-stretch",
+    "width": 640,
+    "height": 640,
+    "source_sha": "78c5646b31013b54f7be35ff296e607ce465935de46e5c3125f40ad567f93bf3",
+    "engine_sha": "6d76a0f4ab38ecf4bd61834dbf35d373ecdcfa5d4cab1f317d8249e83df0b11a",
+    "sm": 86,
+    "trt": "10.16.0",
+    "license_ref": "comparison export only, approval pending"
+  },
+  {
+    "id": "phone-detect-v1",
+    "artifact": "5128bd9c03a6cda88869ea864ada6918cc8fca6feab647555e766a8bb60cf546",
+    "parity": {
+      "batches": 2,
+      "max_error": 0.0,
+      "reference": "onnx-cpu-vs-projected-onnx-cpu"
+    },
+    "batch": 2,
+    "precision": "fp16",
+    "family": "fcos",
+    "version": "1.0.0",
+    "preprocess": "rgb114-center",
+    "width": 640,
+    "height": 640,
+    "source_sha": "d77238e928fd279d5f793f0043cd2fd84ffa269c26d1625562d711f6254845ea",
+    "engine_sha": "4922ae18c02ae72fab9ad1e6ddf528e32af426c81147f5356237c68cc90f8aef",
+    "sm": 86,
+    "trt": "10.16.0",
+    "license_ref": "internal training candidate, source dataset release pending"
+  },
+  {
+    "id": "pose-s",
+    "artifact": "1094d670d18b048c9a4babd688a7735f6bcfc191fdc3b02febaf2d958316ad46",
+    "parity": {
+      "batches": 2,
+      "max_error": 0.0,
+      "reference": "onnx-cpu-vs-projected-onnx-cpu"
+    },
+    "batch": 4,
+    "precision": "fp16",
+    "family": "simcc",
+    "version": "1.0.0",
+    "preprocess": "rgb-pose",
+    "width": 192,
+    "height": 256,
+    "source_sha": "9aeb635b83f86aea45cf45d85798f7eba1a162de8e0d721c44e54fe5eebaf47d",
+    "engine_sha": "f4cf2af4ce180c086cabe1b5b23046885b6230f13c0938ce40ca5d56f7de7e70",
+    "sm": 86,
+    "trt": "10.16.0",
+    "license_ref": "RTMPose COCO17, verify training dataset and preprocessing"
+  },
+  {
+    "id": "ppe-helmet-workwear-v1",
+    "artifact": "4ee25b7f92e60ddb2a6ec6f3e16a2a350f2affc109fa4481b7c95974b73f3040",
+    "parity": {
+      "batches": 2,
+      "max_error": 0.0,
+      "reference": "onnx-cpu-vs-projected-onnx-cpu"
+    },
+    "batch": 2,
+    "precision": "fp16",
+    "family": "fcos",
+    "version": "1.0.0",
+    "preprocess": "rgb114-center",
+    "width": 640,
+    "height": 640,
+    "source_sha": "5915e75b35664fc70ff020403ac5a80381c5b768a1055398d39586bd1b8fbe72",
+    "engine_sha": "ef31a8e3a02405ce7df82c50c2b946a6aaf831ebc99bf64c49e107f787a82369",
+    "sm": 86,
+    "trt": "10.16.0",
+    "license_ref": "internal training candidate, source dataset release pending"
+  },
+  {
+    "id": "smoking-cls-v1",
+    "artifact": "5b13263760d91b99a45d7363e79f6ba10a54d134b9e39a109491555932ad0796",
+    "parity": {
+      "batches": 2,
+      "max_error": 0.0,
+      "reference": "onnx-cpu-vs-projected-onnx-cpu"
+    },
+    "batch": 4,
+    "precision": "fp16",
+    "family": "imagenet",
+    "version": "1.0.0",
+    "preprocess": "rgb-imagenet",
+    "width": 224,
+    "height": 224,
+    "source_sha": "829735b5719ad1d46aaea0697c46cdb8f2ac26fe3b2f202684f2199e21346590",
+    "engine_sha": "74909ee5d34ebfe39ad6d4853f4e71fe898b371c853bda653a25305c10de34c6",
+    "sm": 86,
+    "trt": "10.16.0",
+    "license_ref": "internal training candidate, source dataset release pending"
+  },
+  {
+    "id": "yolo11n",
+    "artifact": "b8e0981f53407be2d13af9ed08dcdd93fb5ad6d406826f35863bce6730a85b1b",
+    "parity": {
+      "batches": 1,
+      "max_error": 0.0,
+      "reference": "onnx-cpu-vs-projected-onnx-cpu"
+    },
+    "batch": 1,
+    "precision": "fp16",
+    "family": "yolo11",
+    "version": "1.0.0",
+    "preprocess": "rgb114-center",
+    "width": 640,
+    "height": 640,
+    "source_sha": "67d04fb4d644f5dac0cc95e36285bc21659d1850db8c8163f2f7273e2cf0c8f3",
+    "engine_sha": "3021a1e2acfff6d9a19c7879c724117c169b8910dfbd5c022ed1bfe8b755f37b",
+    "sm": 86,
+    "trt": "10.16.0",
+    "license_ref": "comparison export only, Ultralytics licensing review required"
+  },
+  {
+    "id": "yolox-s",
+    "artifact": "07e016984f295f57d2bdf73dd532a1a35246e9bd71faa89bacc6e017ab4bef92",
+    "parity": {
+      "batches": 2,
+      "max_error": 0.0,
+      "reference": "onnx-cpu-vs-projected-onnx-cpu"
+    },
+    "batch": 4,
+    "precision": "fp16",
+    "family": "yolox",
+    "version": "1.0.0",
+    "preprocess": "bgr114-origin",
+    "width": 640,
+    "height": 640,
+    "source_sha": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+    "engine_sha": "67b61b7a172879d6b5b296a34b0292d4cc7976c5b36c7bba7e3a74c111f0c41e",
+    "sm": 86,
+    "trt": "10.16.0",
+    "license_ref": "Megvii YOLOX-S, verify pretrained weights and COCO terms"
+  }
+]

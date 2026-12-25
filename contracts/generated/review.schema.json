@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "observation": {
+      "maxLength": 600,
+      "minLength": 1,
+      "title": "Observation",
+      "type": "string"
+    },
+    "uncertainty": {
+      "maxLength": 500,
+      "title": "Uncertainty",
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "CONFIRMED",
+        "REJECTED",
+        "UNCERTAIN"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "verdict",
+    "confidence",
+    "observation",
+    "uncertainty"
+  ],
+  "title": "Decision",
+  "type": "object"
+}

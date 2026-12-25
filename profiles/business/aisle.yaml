@@ -1,0 +1,7 @@
+models:
+  - {id: material, artifact: "@material", mode: frame}
+nodes:
+  - {id: goods, op: objects, model: material, labels: [obstacle], score: 0.5}
+  - {id: blocked, op: occupancy, deps: [goods], zone: [[0.3, 0.4], [0.6, 0.4], [0.9, 0.99], [0.1, 0.99]], fraction: 0.25}
+bindings:
+  - {id: aisle, code: X07, source: gate, root: blocked, period_ms: 500, hold_ms: 15000, recover_ms: 3000}

@@ -1,0 +1,48 @@
+# syntax=docker/dockerfile:1
+# x86_64 dGPU development/runtime image. No model artifacts, source entries, or credentials are baked in.
+ARG BASE=ghcr.io/nvidia/deepstream:9.2-triton-multiarch
+FROM ${BASE}
+USER root
+ARG DEBIAN_FRONTEND=noninteractive
+ARG ARCH=86
+ARG JOBS=2
+ENV DS_ROOT=/opt/nvidia/deepstream/deepstream-9.2 \
+    CUDA_HOME=/usr/local/cuda \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility,video \
+    AIS_HOME=/var/lib/aistation \
+    AIS_CACHE=/tmp/ais-cache \
+    AIS_BUILD=/opt/aistation/build \
+    PYTHONDONTWRITEBYTECODE=1
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential cmake ninja-build pkg-config libssl-dev libsqlite3-dev \
+    libopencv-core-dev libopencv-imgproc-dev nlohmann-json3-dev \
+    libgrpc++-dev protobuf-compiler libprotobuf-dev protobuf-compiler-grpc \
+    libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-tools \
+    gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad \
+    gstreamer1.0-plugins-ugly gir1.2-gst-rtsp-server-1.0 python3-gi ffmpeg \
+    python3 python3-venv ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && test -f "$DS_ROOT/version" && test -f "$DS_ROOT/lib/libnvdsgst_meta.so"
+WORKDIR /opt/aistation
+COPY pyproject.toml uv.lock ./
+RUN python3 -m venv /opt/uv && /opt/uv/bin/python -m pip install --no-cache-dir uv==0.14.0 \
+    && /opt/uv/bin/uv sync --python /usr/bin/python3 --frozen --extra test --extra builder --no-cache
+COPY CMakeLists.txt Makefile station ./
+COPY contracts ./contracts
+COPY native ./native
+COPY sdk ./sdk
+COPY plugins ./plugins
+COPY control ./control
+COPY profiles ./profiles
+COPY tools ./tools
+COPY tests ./tests
+# Avoid running any hardware test in an image build step.
+RUN make build ARCH="${ARCH}" JOBS="${JOBS}" \
+    && ctest --test-dir build --output-on-failure && make test \
+    && groupadd --gid 10001 aistation && useradd --uid 10001 --gid aistation -m aistation \
+    && install -d -o aistation -g aistation -m 0700 /var/lib/aistation /opt/aistation/output \
+    && chmod -R a+rX /opt/aistation && chmod 0700 /opt/aistation/output
+USER 10001:10001
+ENV HOME=/home/aistation
+ENTRYPOINT ["/opt/aistation/station"]
+CMD ["start"]

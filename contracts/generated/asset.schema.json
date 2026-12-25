@@ -1,0 +1,1047 @@
+{
+  "$defs": {
+    "Behavior": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "default": "",
+          "maxLength": 1024,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "inputs": {
+          "maxProperties": 16,
+          "minProperties": 1,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+              "enum": [
+                "track",
+                "scene",
+                "reading",
+                "device",
+                "boxes",
+                "cluster"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "Inputs",
+          "type": "object"
+        },
+        "kind": {
+          "const": "behavior",
+          "default": "behavior",
+          "title": "Kind",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Nodes",
+          "type": "array"
+        },
+        "output": {
+          "enum": [
+            "track",
+            "scene",
+            "pulse",
+            "cluster"
+          ],
+          "title": "Output",
+          "type": "string"
+        },
+        "parameters": {
+          "maxProperties": 64,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+              "$ref": "#/$defs/Parameter"
+            }
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "root": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Root",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "title",
+        "inputs",
+        "output",
+        "nodes",
+        "root"
+      ],
+      "title": "Behavior",
+      "type": "object"
+    },
+    "Correlation": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 1024,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "correlation",
+          "default": "correlation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "lateness_ms": {
+          "default": 1000,
+          "maximum": 60000,
+          "minimum": 0,
+          "title": "Lateness Ms",
+          "type": "integer"
+        },
+        "mode": {
+          "default": "all",
+          "enum": [
+            "all",
+            "sequence"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "ports": {
+          "items": {
+            "$ref": "#/$defs/EventPort"
+          },
+          "maxItems": 8,
+          "minItems": 2,
+          "title": "Ports",
+          "type": "array"
+        },
+        "title": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        },
+        "window_ms": {
+          "maximum": 3600000,
+          "minimum": 1,
+          "title": "Window Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "title",
+        "ports",
+        "window_ms",
+        "code"
+      ],
+      "title": "Correlation",
+      "type": "object"
+    },
+    "Dataset": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "default": "",
+          "maxLength": 1024,
+          "title": "Description",
+          "type": "string"
+        },
+        "group": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Group",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "dataset",
+          "default": "dataset",
+          "title": "Kind",
+          "type": "string"
+        },
+        "license_ref": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "License Ref",
+          "type": "string"
+        },
+        "manifest_sha": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Manifest Sha",
+          "type": "string"
+        },
+        "samples": {
+          "exclusiveMinimum": 0,
+          "title": "Samples",
+          "type": "integer"
+        },
+        "split": {
+          "enum": [
+            "training",
+            "validation",
+            "blind",
+            "replay"
+          ],
+          "title": "Split",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "title",
+        "manifest_sha",
+        "split",
+        "samples",
+        "license_ref",
+        "group"
+      ],
+      "title": "Dataset",
+      "type": "object"
+    },
+    "EventPort": {
+      "additionalProperties": false,
+      "properties": {
+        "above": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Above"
+        },
+        "below": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Below"
+        },
+        "binding": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Binding",
+          "type": "string"
+        },
+        "graph": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Graph",
+          "type": "string"
+        },
+        "source": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Source",
+          "type": "string"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State"
+        },
+        "transitions": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Transitions",
+          "type": "array"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 24,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "graph",
+        "source",
+        "binding"
+      ],
+      "title": "EventPort",
+      "type": "object"
+    },
+    "ModelAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "build_sha": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Build Sha"
+        },
+        "capabilities": {
+          "maxProperties": 64,
+          "minProperties": 1,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            }
+          },
+          "title": "Capabilities",
+          "type": "object"
+        },
+        "dataset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "description": {
+          "default": "",
+          "maxLength": 1024,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "model",
+          "default": "model",
+          "title": "Kind",
+          "type": "string"
+        },
+        "labels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "source to canonical label",
+          "maxProperties": 2048,
+          "title": "Labels",
+          "type": "object"
+        },
+        "metrics": {
+          "maxProperties": 128,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+              "type": "number"
+            }
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "title": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "training": {
+          "default": "",
+          "maxLength": 512,
+          "title": "Training",
+          "type": "string"
+        },
+        "variants": {
+          "maxProperties": 32,
+          "minProperties": 1,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            }
+          },
+          "title": "Variants",
+          "type": "object"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "title",
+        "variants",
+        "capabilities"
+      ],
+      "title": "ModelAsset",
+      "type": "object"
+    },
+    "Parameter": {
+      "additionalProperties": false,
+      "properties": {
+        "choices": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 128,
+          "title": "Choices",
+          "type": "array"
+        },
+        "default": {
+          "default": null,
+          "title": "Default"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 512,
+          "title": "Description",
+          "type": "string"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "title": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "integer",
+            "number",
+            "boolean",
+            "string",
+            "name",
+            "polygon",
+            "line",
+            "box",
+            "strings"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "unit": {
+          "default": "",
+          "maxLength": 32,
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "title"
+      ],
+      "title": "Parameter",
+      "type": "object"
+    },
+    "Plugin": {
+      "additionalProperties": false,
+      "properties": {
+        "abi": {
+          "const": "ais-extension/1",
+          "title": "Abi",
+          "type": "string"
+        },
+        "binary_sha": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Binary Sha",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 1024,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "input": {
+          "enum": [
+            "track",
+            "scene",
+            "rgb"
+          ],
+          "title": "Input",
+          "type": "string"
+        },
+        "kind": {
+          "const": "plugin",
+          "default": "plugin",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_items": {
+          "default": 64,
+          "maximum": 128,
+          "minimum": 1,
+          "title": "Max Items",
+          "type": "integer"
+        },
+        "output": {
+          "enum": [
+            "predicate",
+            "measurement",
+            "state"
+          ],
+          "title": "Output",
+          "type": "string"
+        },
+        "parameters": {
+          "maxProperties": 64,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+              "$ref": "#/$defs/Parameter"
+            }
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "requires_pose": {
+          "default": false,
+          "title": "Requires Pose",
+          "type": "boolean"
+        },
+        "timeout_ms": {
+          "default": 25,
+          "maximum": 250,
+          "minimum": 1,
+          "title": "Timeout Ms",
+          "type": "integer"
+        },
+        "title": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "title",
+        "abi",
+        "binary_sha",
+        "input",
+        "output"
+      ],
+      "title": "Plugin",
+      "type": "object"
+    },
+    "Prompt": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "default": "",
+          "maxLength": 1024,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "instruction": {
+          "maxLength": 3000,
+          "minLength": 1,
+          "title": "Instruction",
+          "type": "string"
+        },
+        "kind": {
+          "const": "prompt",
+          "default": "prompt",
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "title",
+        "instruction"
+      ],
+      "title": "Prompt",
+      "type": "object"
+    },
+    "Ref": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "Ref",
+      "type": "object"
+    },
+    "ReviewPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "after_frames": {
+          "default": 0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "After Frames",
+          "type": "integer"
+        },
+        "before_frames": {
+          "default": 3,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Before Frames",
+          "type": "integer"
+        },
+        "cooldown_ms": {
+          "default": 0,
+          "maximum": 3600000,
+          "minimum": 0,
+          "title": "Cooldown Ms",
+          "type": "integer"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 1024,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "review",
+          "default": "review",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_per_minute": {
+          "default": 10,
+          "maximum": 600,
+          "minimum": 1,
+          "title": "Max Per Minute",
+          "type": "integer"
+        },
+        "max_score": {
+          "default": 1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Max Score",
+          "type": "number"
+        },
+        "min_score": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Score",
+          "type": "number"
+        },
+        "prompt": {
+          "$ref": "#/$defs/Ref"
+        },
+        "sample_rate": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Sample Rate",
+          "type": "number"
+        },
+        "spacing_ms": {
+          "default": 500,
+          "maximum": 1500,
+          "minimum": 100,
+          "title": "Spacing Ms",
+          "type": "integer"
+        },
+        "timeout_ms": {
+          "default": 10000,
+          "maximum": 60000,
+          "minimum": 100,
+          "title": "Timeout Ms",
+          "type": "integer"
+        },
+        "title": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "triggers": {
+          "items": {
+            "enum": [
+              "always",
+              "manual",
+              "confidence",
+              "conflict",
+              "sample",
+              "change",
+              "jump",
+              "inspection"
+            ],
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Triggers",
+          "type": "array"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        },
+        "vlm": {
+          "$ref": "#/$defs/Ref"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "title",
+        "prompt",
+        "vlm",
+        "triggers"
+      ],
+      "title": "ReviewPolicy",
+      "type": "object"
+    },
+    "Slot": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Capability",
+          "type": "string"
+        },
+        "contract": {
+          "default": "1",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Contract",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 128,
+          "title": "Labels",
+          "type": "array"
+        }
+      },
+      "required": [
+        "capability"
+      ],
+      "title": "Slot",
+      "type": "object"
+    },
+    "Template": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "default": "",
+          "maxLength": 1024,
+          "title": "Description",
+          "type": "string"
+        },
+        "graph": {
+          "additionalProperties": true,
+          "title": "Graph",
+          "type": "object"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "template",
+          "default": "template",
+          "title": "Kind",
+          "type": "string"
+        },
+        "parameters": {
+          "maxProperties": 64,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+              "$ref": "#/$defs/Parameter"
+            }
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "providers": {
+          "maxProperties": 24,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$": {
+              "$ref": "#/$defs/Slot"
+            }
+          },
+          "title": "Providers",
+          "type": "object"
+        },
+        "scenes": {
+          "items": {
+            "enum": [
+              "personnel",
+              "instrument",
+              "equipment",
+              "spatial"
+            ],
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Scenes",
+          "type": "array"
+        },
+        "title": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "title",
+        "scenes",
+        "graph"
+      ],
+      "title": "Template",
+      "type": "object"
+    },
+    "VisionModel": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "default": "",
+          "maxLength": 1024,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "vlm",
+          "default": "vlm",
+          "title": "Kind",
+          "type": "string"
+        },
+        "model": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "provider": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Provider",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "title",
+        "provider",
+        "model"
+      ],
+      "title": "VisionModel",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "behavior": "#/$defs/Behavior",
+      "correlation": "#/$defs/Correlation",
+      "dataset": "#/$defs/Dataset",
+      "model": "#/$defs/ModelAsset",
+      "plugin": "#/$defs/Plugin",
+      "prompt": "#/$defs/Prompt",
+      "review": "#/$defs/ReviewPolicy",
+      "template": "#/$defs/Template",
+      "vlm": "#/$defs/VisionModel"
+    },
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ModelAsset"
+    },
+    {
+      "$ref": "#/$defs/Dataset"
+    },
+    {
+      "$ref": "#/$defs/Plugin"
+    },
+    {
+      "$ref": "#/$defs/Behavior"
+    },
+    {
+      "$ref": "#/$defs/Template"
+    },
+    {
+      "$ref": "#/$defs/Prompt"
+    },
+    {
+      "$ref": "#/$defs/VisionModel"
+    },
+    {
+      "$ref": "#/$defs/ReviewPolicy"
+    },
+    {
+      "$ref": "#/$defs/Correlation"
+    }
+  ]
+}

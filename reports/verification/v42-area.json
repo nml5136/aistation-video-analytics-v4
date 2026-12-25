@@ -1,0 +1,205 @@
+{
+  "assets": [
+    {
+      "digest": "854066cd2de13ed7a8f721fd007fbbb6c6d5e0aad43c544416378a98e3ca50d1",
+      "id": "person.dwell",
+      "kind": "behavior",
+      "version": "1.0.0"
+    },
+    {
+      "digest": "e2b00391c8d916f06c1f5a79bc4d12bc3e86e6a1905c5e0db9978e4b29932da4",
+      "id": "yolox-s",
+      "kind": "model",
+      "version": "1.0.0"
+    },
+    {
+      "digest": "6158585bc3c10a9b1b88b9ac36b97b2b4bf909887371cb156be1d74814181569",
+      "id": "gauge.blue-column",
+      "kind": "plugin",
+      "version": "1.0.0"
+    },
+    {
+      "digest": "0654b934c64a02f740790eb8f748a5474b486c28a82a9640fe59dba6699e2f94",
+      "id": "meter.review",
+      "kind": "prompt",
+      "version": "1.0.0"
+    },
+    {
+      "digest": "0e6ca207da260dff36ef55f905ab8f49d0601aaf08bd57d0684597431c288280",
+      "id": "meter.exception",
+      "kind": "review",
+      "version": "1.0.0"
+    },
+    {
+      "digest": "a34cf1ce9b9347807c09dc357441146d95a34e48dd156c92aefaa7b37c1f4f8b",
+      "id": "fixture.process-area",
+      "kind": "template",
+      "version": "1.0.0"
+    },
+    {
+      "digest": "b77ea50784364c6dcc3e3db2a15ed0878000475cb84a64e646b228577d49c796",
+      "id": "station-vision",
+      "kind": "vlm",
+      "version": "1.0.0"
+    }
+  ],
+  "clip_sha": "96c436d91b7461243e5cbce95709efec8439c5745c41aac46faf02a99fa93a3b",
+  "decoded": 100,
+  "dropped": 0,
+  "events": 43,
+  "first_conditions": [
+    {
+      "age_ms": 200,
+      "angle": 0.4980620155038764,
+      "axis": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8420338778751523,
+          0.5010371681244242
+        ]
+      ],
+      "calibration": "bench1",
+      "comparison": {
+        "metric": "value",
+        "relation": "gt",
+        "result": 0.8088544358311801,
+        "threshold": 0.65
+      },
+      "needle": 0.9367088607594937,
+      "point": "PI-101",
+      "previous_pts": 0,
+      "previous_value": 0.8088544358311801,
+      "quality": "GOOD",
+      "registration": {
+        "anchors": 0,
+        "dx": 0,
+        "dy": 0,
+        "score": 1.0
+      },
+      "rim": 1.0,
+      "runner_up": 0.02531645569620253,
+      "sample_pts": 1000,
+      "type": "analog",
+      "unit": "MPa",
+      "valid": true,
+      "value": 0.8088544358311801
+    },
+    {
+      "age_ms": 200,
+      "brightness": 196.0,
+      "calibration": "bench1",
+      "point": "HL-103",
+      "quality": "GOOD",
+      "registration": {
+        "anchors": 0,
+        "dx": 0,
+        "dy": 0,
+        "score": 1.0
+      },
+      "sample_pts": 1000,
+      "state": "GREEN",
+      "type": "lamp",
+      "unit": "",
+      "valid": true
+    },
+    {
+      "age_ms": 200,
+      "calibration": "bench1",
+      "comparison": {
+        "metric": "value",
+        "relation": "gt",
+        "result": 75.0,
+        "threshold": 50.0
+      },
+      "plugin": "6158585bc3c10a9b1b88b9ac36b97b2b4bf909887371cb156be1d74814181569",
+      "point": "LI-201",
+      "previous_pts": 0,
+      "previous_value": 75.0,
+      "quality": "GOOD",
+      "registration": {
+        "anchors": 0,
+        "dx": 0,
+        "dy": 0,
+        "score": 1.0
+      },
+      "sample_pts": 1000,
+      "type": "extension",
+      "unit": "%",
+      "valid": true,
+      "value": 75.0
+    }
+  ],
+  "frames": 60,
+  "joint_alerts": 1,
+  "joint_open_pts_ms": [
+    1200
+  ],
+  "method": "Test-only composite of synthetic calibrated targets and SDK street clip. VLM service offline.",
+  "models": [
+    {
+      "artifact": "07e016984f295f57d2bdf73dd532a1a35246e9bd71faa89bacc6e017ab4bef92",
+      "canonical_labels": null,
+      "engine": {
+        "engine_sha": "67b61b7a172879d6b5b296a34b0292d4cc7976c5b36c7bba7e3a74c111f0c41e",
+        "family": "yolox",
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "id": "yolox-s",
+        "precision": "fp16",
+        "source_sha": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+        "trt": "10.16.0",
+        "version": "1.0.0"
+      },
+      "placement": "main",
+      "provider": {
+        "capability": "object.person.detect",
+        "contract": "1",
+        "id": "yolox-s",
+        "variant": "default",
+        "version": "1.0.0"
+      }
+    }
+  ],
+  "nvdec": true,
+  "nvinfer_images": {
+    "main": 50
+  },
+  "plan_sha": "d8a05acba40d8b98644262a053c8bc192ee785c612be48c472cfa3e3d179af8c",
+  "plugin_calls": {
+    "6158585bc3c10a9b1b88b9ac36b97b2b4bf909887371cb156be1d74814181569": {
+      "calls": 10,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "points": {
+    "HL-103": {
+      "digest": "c2863e9512fffe6df5c4f41cfc8abc6da2502ec30c4ff673c80182cdde51cedc",
+      "version": "bench1"
+    },
+    "LI-201": {
+      "digest": "14dbfb75bdcc9ab2a03deac2147cb0b5636516386a12f1e7dd922d1fa2bdc0b6",
+      "version": "bench1"
+    },
+    "PI-101": {
+      "digest": "9ead34439bd2a76b83e1e0f0e6059ece276e077e79a0f7ea9fb77af00e374413",
+      "version": "bench1"
+    }
+  },
+  "production_approval": false,
+  "review_status": "READY",
+  "steps": [
+    "reading",
+    "device",
+    "reading",
+    "objects",
+    "inside",
+    "hold",
+    "compare",
+    "state_is",
+    "compare",
+    "gate"
+  ]
+}

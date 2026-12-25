@@ -1,0 +1,8 @@
+models:
+  - {id: ppe, artifact: "@ppe", mode: frame}
+nodes:
+  - {id: bare_head, op: associate, deps: [process], part: head, model: ppe, positive: helmet, negative: no_helmet, min_height: 0.10, score: 0.5}
+  - {id: missing_vest, op: associate, deps: [process], part: torso, model: ppe, positive: vest, negative: no_vest, min_height: 0.10, score: 0.5}
+bindings:
+  - {id: helmet, code: V05, source: gate, root: bare_head, period_ms: 300, hits: 3, hold_ms: 600, recover_ms: 900}
+  - {id: vest, code: V06a, source: gate, root: missing_vest, period_ms: 300, hits: 3, hold_ms: 600, recover_ms: 900}

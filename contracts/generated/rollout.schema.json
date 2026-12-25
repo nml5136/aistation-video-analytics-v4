@@ -1,0 +1,138 @@
+{
+  "$defs": {
+    "Provider": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Capability",
+          "type": "string"
+        },
+        "contract": {
+          "default": "1",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Contract",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "variant": {
+          "default": "default",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Variant",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "capability"
+      ],
+      "title": "Provider",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "properties": {
+        "expected": {
+          "exclusiveMaximum": 9223372036854775808,
+          "minimum": 1,
+          "title": "Expected",
+          "type": "integer"
+        },
+        "graph": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Graph",
+          "type": "string"
+        }
+      },
+      "required": [
+        "graph",
+        "expected"
+      ],
+      "title": "Target",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "groups": {
+      "items": {
+        "items": {
+          "$ref": "#/$defs/Target"
+        },
+        "maxItems": 16,
+        "minItems": 1,
+        "type": "array"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Groups",
+      "type": "array"
+    },
+    "id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "max_drops": {
+      "default": 0,
+      "maximum": 1000000,
+      "minimum": 0,
+      "title": "Max Drops",
+      "type": "integer"
+    },
+    "max_p95_ms": {
+      "default": 1000,
+      "maximum": 60000,
+      "minimum": 1,
+      "title": "Max P95 Ms",
+      "type": "integer"
+    },
+    "min_frames_per_source": {
+      "default": 10,
+      "maximum": 1000000,
+      "minimum": 1,
+      "title": "Min Frames Per Source",
+      "type": "integer"
+    },
+    "observe_ms": {
+      "default": 5000,
+      "maximum": 86400000,
+      "minimum": 0,
+      "title": "Observe Ms",
+      "type": "integer"
+    },
+    "placement": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+      "title": "Placement",
+      "type": "string"
+    },
+    "provider": {
+      "$ref": "#/$defs/Provider"
+    },
+    "readiness_timeout_ms": {
+      "default": 90000,
+      "maximum": 86400000,
+      "minimum": 1000,
+      "title": "Readiness Timeout Ms",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "placement",
+    "provider",
+    "groups"
+  ],
+  "title": "Rollout",
+  "type": "object"
+}

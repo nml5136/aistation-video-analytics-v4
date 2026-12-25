@@ -1,0 +1,7 @@
+# Requires the person pose placement from posture.yaml and a dedicated cigarette detector.
+models:
+  - {id: tobacco, artifact: "@cigarette", mode: person, limit: 12}
+nodes:
+  - {id: hand_cigarette, op: gesture, deps: [process], pose: pose, model: tobacco, label: cigarette, action: smoking, score: 0.6}
+bindings:
+  - {id: suspected_smoking, code: X01, source: gate, root: hand_cigarette, hits: 4, hold_ms: 800, recover_ms: 2000}

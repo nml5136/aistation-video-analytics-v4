@@ -1,0 +1,56 @@
+syntax = "proto3";
+package ais.rpc;
+
+// Only on the node's private UDS. Pixels and per-frame tensors never cross it.
+// Plans are deterministic UTF-8 JSON. Both endpoints validate schema and SHA-256.
+service Node {
+  rpc Capabilities(Empty) returns (CapabilitiesReply);
+  rpc Preview(Deployment) returns (Impact);
+  rpc Reconcile(Deployment) returns (Status);
+  rpc Inspect(GraphKey) returns (Status);
+  rpc Catalog(Empty) returns (Fleet);
+  rpc Stop(StopRequest) returns (Status);
+  rpc Renew(Lease) returns (Status);
+}
+
+message Empty {}
+message GraphKey { string tenant = 1; string graph = 2; bool test = 3; }
+message StopRequest { GraphKey key = 1; uint64 revision = 2; }
+message Deployment {
+  GraphKey key = 1;
+  uint64 revision = 2;        // monotonic compare-and-set
+  uint64 expected = 3;
+  bytes plan = 4;
+  string sha256 = 5;
+  int64 lease_until_ms = 6;
+  bool require_in_place = 7;
+}
+message Impact {
+  string action = 1;
+  bool in_place = 2;
+  repeated string retained_sources = 3;
+  repeated string starting_sources = 4;
+  repeated string stopping_sources = 5;
+  repeated string preserved_bindings = 6;
+  repeated string initialized_bindings = 7;
+}
+message Lease { GraphKey key = 1; uint64 revision = 2; int64 until_ms = 3; }
+message CapabilitiesReply {
+  string version = 1;
+  string sdk = 2;
+  repeated string plugins = 3;
+  repeated string gpu = 4;
+  repeated string operators = 5;
+  string instance = 6;
+}
+message Status {
+  GraphKey key = 1;
+  uint64 revision = 2;
+  string sha256 = 3;
+  string state = 4;
+  string detail = 5;
+  bytes metrics = 6;           // JSON snapshot, not an event delivery path
+  int64 lease_until_ms = 7;
+}
+message Fleet { repeated Status graphs = 1; }
+

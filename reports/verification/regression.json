@@ -1,0 +1,554 @@
+{
+  "native_checks": 47,
+  "portable_pytest": 84,
+  "asan_ubsan_portable": 84,
+  "full_pytest": {
+    "tests": "108",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "103.862"
+  },
+  "cases": [
+    {
+      "file": "tests.test_compiler",
+      "test": "test_immutable_plan",
+      "seconds": 0.003
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_canonical_footprint",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_pinned_engine",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[cycle]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[no_source]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[class]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[twice]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[danger]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[missing]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[box]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[threshold]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[not_scheduled]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[unused]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[gap]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[too_large]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[empty]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[primary]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[wrong_mode]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[file_record]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[outside]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_invalid_graph[undefined]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_wrong_tenant_and_uri",
+      "seconds": 0.002
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_no_direct_smoking_release",
+      "seconds": 0.002
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_same_model_different_business",
+      "seconds": 0.002
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_calibration_gates[quad]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_calibration_gates[duplicate]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_calibration_gates[span]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_calibration_gates[order]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_calibration_gates[negative]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_calibration_gates[fraction]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_calibration_gates[unit]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_calibration_gates[source]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_calibration_gates[kind]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_calibration_gates[moved]",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_release_report_cannot_drift",
+      "seconds": 0.003
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_revalidate_mutated_nested_binding",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_compiler",
+      "test": "test_live_tracker_slot_budget",
+      "seconds": 0.002
+    },
+    {
+      "file": "tests.test_control",
+      "test": "test_control_cas",
+      "seconds": 0.006
+    },
+    {
+      "file": "tests.test_control",
+      "test": "test_point_immutability",
+      "seconds": 0.007
+    },
+    {
+      "file": "tests.test_control",
+      "test": "test_recovery_of_live_only",
+      "seconds": 0.007
+    },
+    {
+      "file": "tests.test_control",
+      "test": "test_lost_response_and_offline_rollback",
+      "seconds": 0.004
+    },
+    {
+      "file": "tests.test_control",
+      "test": "test_credentials_separate_namespace",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_control",
+      "test": "test_journal_offsets_and_scope",
+      "seconds": 0.004
+    },
+    {
+      "file": "tests.test_control",
+      "test": "test_confinement",
+      "seconds": 0.002
+    },
+    {
+      "file": "tests.test_control",
+      "test": "test_control_api",
+      "seconds": 0.207
+    },
+    {
+      "file": "tests.test_ctc",
+      "test": "test_real_ctc_field_pipeline",
+      "seconds": 11.571
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_real_sensor_mix",
+      "seconds": 0.935
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_real_dual_codec_batch",
+      "seconds": 5.149
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_real_multirate_person_inference",
+      "seconds": 4.907
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_real_private_rpc",
+      "seconds": 1.221
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_rtsp_disconnect_smart_record_and_hot_change",
+      "seconds": 9.172
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_lease_expiry_and_source_ownership",
+      "seconds": 5.951
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_real_registered_analog_rejects_wrong_reference",
+      "seconds": 1.736
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_stop_during_record_never_acknowledges_unfinished_clip",
+      "seconds": 3.267
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_bad_physical_replacement_restores_live_graph",
+      "seconds": 7.539
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_live_graph_recovered_across_private_process_restart",
+      "seconds": 2.178
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_worker_shutdown_drains_independent_recording_graphs",
+      "seconds": 5.865
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_documented_cli_workflow",
+      "seconds": 5.952
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_adaptive_mux_preserves_nvdcf_graph_on_camera_changes",
+      "seconds": 4.628
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_new_camera_without_video_rejected_while_original_keeps_running",
+      "seconds": 6.908
+    },
+    {
+      "file": "tests.test_hardware",
+      "test": "test_combined_meter_and_gate_share_pipeline_without_cross_inference",
+      "seconds": 10.789
+    },
+    {
+      "file": "tests.test_pack",
+      "test": "test_pinned_model_projection[yolox-s]",
+      "seconds": 1.237
+    },
+    {
+      "file": "tests.test_pack",
+      "test": "test_pinned_model_projection[dfine-n]",
+      "seconds": 0.319
+    },
+    {
+      "file": "tests.test_pack",
+      "test": "test_pinned_model_projection[yolo11n]",
+      "seconds": 0.222
+    },
+    {
+      "file": "tests.test_pack",
+      "test": "test_pinned_model_projection[ppe-helmet-workwear-v1]",
+      "seconds": 6.199
+    },
+    {
+      "file": "tests.test_pack",
+      "test": "test_pinned_model_projection[phone-detect-v1]",
+      "seconds": 6.171
+    },
+    {
+      "file": "tests.test_pack",
+      "test": "test_pinned_model_projection[pose-s]",
+      "seconds": 0.161
+    },
+    {
+      "file": "tests.test_pack",
+      "test": "test_pinned_model_projection[smoking-cls-v1]",
+      "seconds": 0.341
+    },
+    {
+      "file": "tests.test_pack",
+      "test": "test_family_mismatch",
+      "seconds": 0.273
+    },
+    {
+      "file": "tests.test_posture",
+      "test": "test_hand_object_stays_on_same_actor[smoking-cigarette]",
+      "seconds": 0.048
+    },
+    {
+      "file": "tests.test_posture",
+      "test": "test_hand_object_stays_on_same_actor[phone-cell_phone]",
+      "seconds": 0.041
+    },
+    {
+      "file": "tests.test_posture",
+      "test": "test_fall_needs_visible_transition",
+      "seconds": 0.027
+    },
+    {
+      "file": "tests.test_posture",
+      "test": "test_climb_has_a_finite_fence_and_visible_hands",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests.test_presets",
+      "test": "test_composition_and_ambiguity",
+      "seconds": 0.022
+    },
+    {
+      "file": "tests.test_presets",
+      "test": "test_all_business_templates",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests.test_presets",
+      "test": "test_sequence_requires_new_person_and_persistent_departure",
+      "seconds": 0.037
+    },
+    {
+      "file": "tests.test_presets",
+      "test": "test_session_boundary_interrupts_track_incident",
+      "seconds": 0.009
+    },
+    {
+      "file": "tests.test_presets",
+      "test": "test_hold_does_not_bridge_missing_subject",
+      "seconds": 0.007
+    },
+    {
+      "file": "tests.test_presets",
+      "test": "test_fleet_uses_one_placement_and_stable_binding_identity",
+      "seconds": 0.011
+    },
+    {
+      "file": "tests.test_presets",
+      "test": "test_fleet_keeps_instrument_rates_and_camera_scope",
+      "seconds": 0.009
+    },
+    {
+      "file": "tests.test_presets",
+      "test": "test_fleet_rejects_incompatible_camera_definitions",
+      "seconds": 0.006
+    },
+    {
+      "file": "tests.test_reviews",
+      "test": "test_structured_only",
+      "seconds": 0.005
+    },
+    {
+      "file": "tests.test_reviews",
+      "test": "test_fail_open_retry[timeout]",
+      "seconds": 0.005
+    },
+    {
+      "file": "tests.test_reviews",
+      "test": "test_fail_open_retry[format]",
+      "seconds": 0.005
+    },
+    {
+      "file": "tests.test_reviews",
+      "test": "test_fail_open_retry[extra]",
+      "seconds": 0.005
+    },
+    {
+      "file": "tests.test_reviews",
+      "test": "test_fail_open_retry[service]",
+      "seconds": 0.005
+    },
+    {
+      "file": "tests.test_reviews",
+      "test": "test_competing_worker_no_duplicate",
+      "seconds": 0.003
+    },
+    {
+      "file": "tests.test_reviews",
+      "test": "test_no_remote_plain_http",
+      "seconds": 0.0
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_v01_tracking_dedup_and_gap",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_exclusion_and_actors",
+      "seconds": 0.006
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_v02_finite_segment[0.83-0]",
+      "seconds": 0.006
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_v02_finite_segment[0.77-2]",
+      "seconds": 0.008
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_v02_finite_segment[0.8-2]",
+      "seconds": 0.007
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_v02_reverse_dedup_and_rearm",
+      "seconds": 0.009
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_direction_wrap",
+      "seconds": 0.008
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_v03_crowd_and_repeated_id",
+      "seconds": 0.006
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_v04_no_false_absence",
+      "seconds": 0.008
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_quality_reasons",
+      "seconds": 0.007
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_ppe_shared_head_conflict_and_recovery",
+      "seconds": 0.007
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_spatial_smoke_fire_independent",
+      "seconds": 0.009
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_mixed_bindings_period_and_gaps",
+      "seconds": 0.027
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_composite_by_track",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_stale_only_recovers_with_fresh_measurement",
+      "seconds": 0.006
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_unconfirmed_tracker_is_not_empty",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests.test_rules",
+      "test": "test_lamp_blink_requires_repeated_pattern_and_valid_sampling",
+      "seconds": 0.028
+    },
+    {
+      "file": "tests.test_scoring",
+      "test": "test_general_time_assignment_matches_exhaustive",
+      "seconds": 0.001
+    },
+    {
+      "file": "tests.test_scoring",
+      "test": "test_duplicate_events_are_not_retries",
+      "seconds": 0.0
+    },
+    {
+      "file": "tests.test_scoring",
+      "test": "test_unreadable_values_and_wrong_field_are_hard_failures",
+      "seconds": 0.0
+    }
+  ]
+}

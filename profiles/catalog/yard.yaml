@@ -1,0 +1,21 @@
+# Two independent template instances, one primary model and tracker, separate camera state.
+graph: yard
+cameras:
+  east:
+    template: {id: station.watch, version: 1.0.0}
+    graph: watch-east
+    values:
+      camera: cam1
+      duration: 400
+      zone: [[0.1, 0.1],[0.9, 0.1],[0.9, 0.9],[0.1, 0.9]]
+    providers:
+      main: {id: yolox-s, version: 1.0.0, capability: object.person.detect, contract: "1"}
+  west:
+    template: {id: station.watch, version: 1.0.0}
+    graph: watch-west
+    values:
+      camera: cam2
+      duration: 800
+      zone: [[0.2, 0.2],[0.8, 0.2],[0.8, 0.8],[0.2, 0.8]]
+    providers:
+      main: {id: yolox-s, version: 1.0.0, capability: object.person.detect, contract: "1"}

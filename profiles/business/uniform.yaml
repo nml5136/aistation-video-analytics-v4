@@ -1,0 +1,6 @@
+models:
+  - {id: uniform, artifact: "@uniform", mode: person}
+nodes:
+  - {id: wrong_uniform, op: associate, deps: [process], part: torso, model: uniform, positive: uniform, negative: no_uniform, min_height: 0.15, score: 0.65}
+bindings:
+  - {id: uniform, code: V06b, source: gate, root: wrong_uniform, period_ms: 500, hits: 3, hold_ms: 1000, recover_ms: 1000}

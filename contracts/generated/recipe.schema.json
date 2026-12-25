@@ -1,0 +1,73 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "family": {
+      "enum": [
+        "yolox",
+        "yolo11",
+        "fcos",
+        "dfine",
+        "xyxy",
+        "imagenet",
+        "simcc",
+        "ctc"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "labels": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 2048,
+      "minItems": 1,
+      "title": "Labels",
+      "type": "array"
+    },
+    "license_ref": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "License Ref",
+      "type": "string"
+    },
+    "nms": {
+      "default": 0.5,
+      "exclusiveMinimum": 0,
+      "maximum": 1.0,
+      "title": "Nms",
+      "type": "number"
+    },
+    "source_sha": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Source Sha",
+      "type": "string"
+    },
+    "threshold": {
+      "default": 0.3,
+      "maximum": 1.0,
+      "minimum": 0.01,
+      "title": "Threshold",
+      "type": "number"
+    },
+    "version": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "family",
+    "source_sha",
+    "labels",
+    "license_ref"
+  ],
+  "title": "Recipe",
+  "type": "object"
+}

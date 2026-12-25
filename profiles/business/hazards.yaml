@@ -1,0 +1,10 @@
+models:
+  - {id: hazard, artifact: "@hazard", mode: frame}
+nodes:
+  - {id: smoke, op: objects, model: hazard, labels: [smoke], score: 0.5}
+  - {id: fire, op: objects, model: hazard, labels: [fire], score: 0.55}
+  - {id: smoke_area, op: clusters, deps: [smoke], distance: 0.035, iou: 0.25, ttl_ms: 1800}
+  - {id: flame_area, op: clusters, deps: [fire], distance: 0.03, iou: 0.25, ttl_ms: 1800}
+bindings:
+  - {id: smoke, code: V07a, source: gate, root: smoke_area, period_ms: 200, hits: 4, hold_ms: 600, recover_ms: 1500, review: true}
+  - {id: flame, code: V07b, source: gate, root: flame_area, period_ms: 200, hits: 3, hold_ms: 400, recover_ms: 1500, review: true}

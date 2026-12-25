@@ -1,0 +1,13 @@
+kind: review
+id: meter.exception
+title: 仪表异常事件多帧复核
+version: 1.0.0
+prompt: {id: meter.review, version: 1.0.0}
+vlm: {id: station-vision, version: 1.0.0}
+triggers: [always]
+before_frames: 2
+after_frames: 2
+spacing_ms: 500
+cooldown_ms: 3000
+timeout_ms: 8000
+max_per_minute: 5

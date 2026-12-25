@@ -1,0 +1,35 @@
+name: aistation-video-v4
+services:
+  analysis:
+    build:
+      context: ..
+      dockerfile: deploy/Containerfile
+      args:
+        ARCH: "${ARCH:-86}"
+        JOBS: "${JOBS:-2}"
+    image: aistation-video-v4:ds9.2
+    init: true
+    gpus: all
+    network_mode: host
+    restart: unless-stopped
+    stop_grace_period: 100s
+    environment:
+      AIS_PORT: "${AIS_PORT:-18942}"
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,video
+    volumes:
+      - state:/var/lib/aistation
+      - output:/opt/aistation/output
+    tmpfs:
+      - /tmp:size=2g,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "/opt/aistation/.venv/bin/python", "-c", "import os, urllib.request; assert urllib.request.urlopen('http://127.0.0.1:'+os.getenv('AIS_PORT','18942')+'/readyz', timeout=4).status==200"]
+      interval: 20s
+      timeout: 6s
+      retries: 3
+      start_period: 45s
+volumes:
+  state: {}
+  output: {}

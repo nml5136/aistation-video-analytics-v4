@@ -1,0 +1,12 @@
+{
+  "id": "phone-detect-v1",
+  "version": "1.0.0",
+  "family": "fcos",
+  "source_sha": "d77238e928fd279d5f793f0043cd2fd84ffa269c26d1625562d711f6254845ea",
+  "labels": [
+    "cell_phone"
+  ],
+  "license_ref": "internal training candidate, source dataset release pending",
+  "threshold": 0.35,
+  "nms": 0.5
+}

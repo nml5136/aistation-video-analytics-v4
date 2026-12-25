@@ -1,0 +1,13 @@
+kind: behavior
+id: person.dwell
+version: 1.0.0
+title: 人员区域逗留
+inputs: {subjects: track}
+output: track
+parameters:
+  polygon: {title: 监控区域, type: polygon}
+  threshold: {title: 逗留时间, type: integer, unit: ms, minimum: 0, maximum: 86400000, default: 5000}
+nodes:
+  - {id: in_zone, op: inside, zone: {$param: polygon}, deps: ["$subjects"]}
+  - {id: linger, op: hold, hold_ms: {$param: threshold}, deps: [in_zone]}
+root: linger

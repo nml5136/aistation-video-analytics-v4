@@ -1,0 +1,13 @@
+{
+  "id": "smoking-cls-v1",
+  "version": "1.0.0",
+  "family": "imagenet",
+  "source_sha": "829735b5719ad1d46aaea0697c46cdb8f2ac26fe3b2f202684f2199e21346590",
+  "labels": [
+    "non_smoking",
+    "smoking"
+  ],
+  "license_ref": "internal training candidate, source dataset release pending",
+  "threshold": 0.25,
+  "nms": 0.5
+}

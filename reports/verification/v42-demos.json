@@ -1,0 +1,261 @@
+{
+  "fleet": {
+    "changes": [
+      {
+        "action": "START",
+        "initialized": [
+          "east.enter",
+          "east.cross",
+          "east.count",
+          "east.direction",
+          "east.dwell",
+          "east.crowd",
+          "east.duty",
+          "east.quality",
+          "east.health",
+          "east.vehicle",
+          "east.stop"
+        ],
+        "retained": 0,
+        "revision": 1,
+        "rollback_to": null,
+        "sources": [
+          "east"
+        ]
+      },
+      {
+        "action": "SOURCES",
+        "initialized": [
+          "west.enter",
+          "west.cross",
+          "west.count",
+          "west.direction",
+          "west.dwell",
+          "west.crowd",
+          "west.duty",
+          "west.quality",
+          "west.health",
+          "west.vehicle",
+          "west.stop"
+        ],
+        "retained": 11,
+        "revision": 2,
+        "rollback_to": null,
+        "sources": [
+          "east",
+          "west"
+        ]
+      },
+      {
+        "action": "POLICY",
+        "initialized": [
+          "west.enter"
+        ],
+        "retained": 21,
+        "revision": 3,
+        "rollback_to": null,
+        "sources": [
+          "east",
+          "west"
+        ]
+      },
+      {
+        "action": "SOURCES",
+        "initialized": [],
+        "retained": 11,
+        "revision": 4,
+        "rollback_to": 1,
+        "sources": [
+          "east"
+        ]
+      }
+    ],
+    "fixture": "loopback-rtsp",
+    "same_east_session": true,
+    "shared_models": 1,
+    "stopped": "STOPPED",
+    "unchanged_pipeline": true
+  },
+  "gate": {
+    "analysed": 321,
+    "bindings": 18,
+    "decoded": 1443,
+    "events": 113,
+    "fixture": "SDK sample_1080p_h265.mp4",
+    "logger_warnings": 2,
+    "models": {
+      "phone": "5128bd9c03a6cda88869ea864ada6918cc8fca6feab647555e766a8bb60cf546",
+      "pose": "1094d670d18b048c9a4babd688a7735f6bcfc191fdc3b02febaf2d958316ad46",
+      "ppe": "4ee25b7f92e60ddb2a6ec6f3e16a2a350f2affc109fa4481b7c95974b73f3040",
+      "scene": "07e016984f295f57d2bdf73dd532a1a35246e9bd71faa89bacc6e017ab4bef92"
+    },
+    "nvinfer_images": {
+      "ppe": 161,
+      "scene": 321
+    },
+    "specialists": {
+      "phone": {
+        "ambiguous": 0,
+        "batches": 487,
+        "crops": 842,
+        "empty": 2,
+        "over_limit": 0
+      },
+      "pose": {
+        "ambiguous": 0,
+        "batches": 293,
+        "crops": 842,
+        "empty": 2,
+        "over_limit": 0
+      }
+    },
+    "state": "EOS"
+  },
+  "panel": {
+    "analysed": 20,
+    "decoded": 100,
+    "html_sha": "64aa29016c8c42220108ef19baad1323c5733607a7b7fe912d819e6ae464be7f",
+    "nvdec": true,
+    "rejected": [
+      {
+        "point": "PI-101",
+        "pts_ms": 3000,
+        "reason": "LOW_CONTRAST"
+      },
+      {
+        "point": "PI-101",
+        "pts_ms": 4000,
+        "reason": "LOW_CONTRAST"
+      },
+      {
+        "point": "TI-102",
+        "pts_ms": 4000,
+        "reason": "DOT_MISSING"
+      }
+    ],
+    "score": {
+      "basis": "synthetic",
+      "events": [
+        {
+          "absolute_timing_p95_ms": 0,
+          "binding": "pressure",
+          "code": "I01",
+          "direction": "",
+          "fn": 0,
+          "fp": 0,
+          "fp_per_channel_day": null,
+          "kind": "limit",
+          "metric": "INSUFFICIENT",
+          "missed": [],
+          "negative_clips": 0,
+          "pairs": [
+            {
+              "delta_ms": 0,
+              "event": "803a2dd37675e287b12825fdc95adf1f260b70e2d905dfbdb9652e31d43c903f",
+              "truth": "high"
+            }
+          ],
+          "precision": 1.0,
+          "precision_ci95": [
+            0.20654931437723745,
+            1
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.20654931437723745,
+            1
+          ],
+          "source": "process",
+          "subject": "PI-101/high",
+          "tp": 1,
+          "transition": "OPEN",
+          "unmatched": []
+        },
+        {
+          "absolute_timing_p95_ms": 0,
+          "binding": "indicator",
+          "code": "X10",
+          "direction": "",
+          "fn": 0,
+          "fp": 0,
+          "fp_per_channel_day": null,
+          "kind": "indicator",
+          "metric": "INSUFFICIENT",
+          "missed": [],
+          "negative_clips": 0,
+          "pairs": [
+            {
+              "delta_ms": 0,
+              "event": "59b15bd47c1aa9b338fe98d6a6ac6ba6bd9a60328f81da41c276ffdcef32bc6e",
+              "truth": "lamp"
+            }
+          ],
+          "precision": 1.0,
+          "precision_ci95": [
+            0.20654931437723745,
+            1
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.20654931437723745,
+            1
+          ],
+          "source": "process",
+          "subject": null,
+          "tp": 1,
+          "transition": "CHANGE",
+          "unmatched": []
+        }
+      ],
+      "graph": "panel",
+      "labels_sha": "e82e98c44be86b5c793516fbdb18e45cb082e901ed96580657dbc32ba1b4b4fd",
+      "meters": {
+        "analog": {
+          "coverage": 1.0,
+          "exact_field": null,
+          "faults": [],
+          "good_readable": 8,
+          "instruments": 1,
+          "max_span_error": 0.005534022394487539,
+          "metric": "INSUFFICIENT",
+          "missing": 0,
+          "p95_span_error": 0.005534022394487539,
+          "readable": 8,
+          "rejected": [
+            "a3",
+            "a4"
+          ],
+          "unreadable": 2
+        },
+        "digital": {
+          "coverage": 1.0,
+          "exact_field": 1.0,
+          "faults": [],
+          "good_readable": 4,
+          "instruments": 1,
+          "max_span_error": null,
+          "metric": "INSUFFICIENT",
+          "missing": 0,
+          "p95_span_error": null,
+          "readable": 4,
+          "rejected": [
+            "d2"
+          ],
+          "unreadable": 1
+        }
+      },
+      "production_approval": false,
+      "result_sha": "81fce3321c8fc5a1048b114e11666e4dfaca6484ee26452ce50b22a657a94960",
+      "revision": 1
+    }
+  },
+  "production_approval": false,
+  "rebuild": {
+    "core": "1/1",
+    "native": "bf5b4c56ceb15305940c5250f81d5a5447f79ca2d89087acf4f0ed7b5f73b624",
+    "parser": "833dd072c8953a44ab4219fe21bdefaee7ace0b279198a18a80742c9849180a4",
+    "portable_passed": 161
+  },
+  "runtime": "DeepStream 9.2 / TensorRT 10.16",
+  "scope": "Isolated rebuilt native pipeline; SDK road footage, synthetic panel and loopback RTSP only."
+}

@@ -1,0 +1,299 @@
+{
+  "$defs": {
+    "EventSeries": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Binding",
+          "type": "string"
+        },
+        "code": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "confirm_ms": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Confirm Ms",
+          "type": "integer"
+        },
+        "direction": {
+          "default": "",
+          "title": "Direction",
+          "type": "string"
+        },
+        "effective_seconds": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Seconds"
+        },
+        "kind": {
+          "default": "alarm",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Kind",
+          "type": "string"
+        },
+        "negative_clips": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          },
+          "title": "Negative Clips",
+          "type": "array"
+        },
+        "source": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Source",
+          "type": "string"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject"
+        },
+        "tolerance_ms": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Tolerance Ms",
+          "type": "integer"
+        },
+        "transition": {
+          "default": "OPEN",
+          "enum": [
+            "OPEN",
+            "PULSE",
+            "CHANGE",
+            "INCREMENT",
+            "FLASH_START",
+            "FLASH_END"
+          ],
+          "title": "Transition",
+          "type": "string"
+        },
+        "truth": {
+          "items": {
+            "$ref": "#/$defs/When"
+          },
+          "title": "Truth",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source",
+        "binding",
+        "code",
+        "tolerance_ms",
+        "truth"
+      ],
+      "title": "EventSeries",
+      "type": "object"
+    },
+    "MeterSeries": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Binding",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "analog",
+            "digital"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "point": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Point",
+          "type": "string"
+        },
+        "scale": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "title": "Scale",
+          "type": "number"
+        },
+        "serial": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Serial",
+          "type": "string"
+        },
+        "source": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Source",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "truth": {
+          "items": {
+            "$ref": "#/$defs/Reading"
+          },
+          "minItems": 1,
+          "title": "Truth",
+          "type": "array"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "binding",
+        "point",
+        "serial",
+        "version",
+        "unit",
+        "kind",
+        "truth"
+      ],
+      "title": "MeterSeries",
+      "type": "object"
+    },
+    "Reading": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "pts_ms": {
+          "minimum": 0,
+          "title": "Pts Ms",
+          "type": "integer"
+        },
+        "raw": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "id",
+        "pts_ms"
+      ],
+      "title": "Reading",
+      "type": "object"
+    },
+    "When": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "pts_ms": {
+          "minimum": 0,
+          "title": "Pts Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "pts_ms"
+      ],
+      "title": "When",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "basis": {
+      "enum": [
+        "synthetic",
+        "development",
+        "blind"
+      ],
+      "title": "Basis",
+      "type": "string"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/EventSeries"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "graph": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+      "title": "Graph",
+      "type": "string"
+    },
+    "meters": {
+      "items": {
+        "$ref": "#/$defs/MeterSeries"
+      },
+      "title": "Meters",
+      "type": "array"
+    },
+    "revision": {
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "graph",
+    "revision",
+    "basis"
+  ],
+  "title": "Labels",
+  "type": "object"
+}

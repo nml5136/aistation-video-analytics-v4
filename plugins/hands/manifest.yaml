@@ -1,0 +1,11 @@
+kind: plugin
+abi: ais-extension/1
+id: pose.hands-up
+title: 连续双手举高
+version: 1.0.0
+input: track
+output: predicate
+requires_pose: true
+parameters:
+  confidence: {title: 最小关键点可信度, type: number, minimum: 0.05, maximum: 1, default: 0.5}
+  frames: {title: 连续有效次数, type: integer, minimum: 1, maximum: 100, default: 2}

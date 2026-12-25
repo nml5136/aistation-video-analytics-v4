@@ -1,0 +1,142 @@
+{
+  "graph": "panel",
+  "revision": 1,
+  "basis": "synthetic",
+  "events": [
+    {
+      "source": "process",
+      "binding": "pressure",
+      "code": "I01",
+      "kind": "limit",
+      "subject": "PI-101/high",
+      "tolerance_ms": 0,
+      "confirm_ms": 2000,
+      "truth": [
+        {
+          "id": "high",
+          "pts_ms": 0
+        }
+      ]
+    },
+    {
+      "source": "process",
+      "binding": "indicator",
+      "code": "X10",
+      "kind": "indicator",
+      "transition": "CHANGE",
+      "tolerance_ms": 0,
+      "confirm_ms": 500,
+      "truth": [
+        {
+          "id": "lamp",
+          "pts_ms": 5000
+        }
+      ]
+    }
+  ],
+  "meters": [
+    {
+      "source": "process",
+      "binding": "pressure",
+      "point": "PI-101",
+      "serial": "demo-dial",
+      "version": "r1",
+      "unit": "MPa",
+      "kind": "analog",
+      "span": 1.6,
+      "truth": [
+        {
+          "id": "a0",
+          "pts_ms": 0,
+          "value": 0.8
+        },
+        {
+          "id": "a1",
+          "pts_ms": 1000,
+          "value": 0.8
+        },
+        {
+          "id": "a2",
+          "pts_ms": 2000,
+          "value": 0.8
+        },
+        {
+          "id": "a3",
+          "pts_ms": 3000,
+          "value": null
+        },
+        {
+          "id": "a4",
+          "pts_ms": 4000,
+          "value": null
+        },
+        {
+          "id": "a5",
+          "pts_ms": 5000,
+          "value": 0.4
+        },
+        {
+          "id": "a6",
+          "pts_ms": 6000,
+          "value": 0.4
+        },
+        {
+          "id": "a7",
+          "pts_ms": 7000,
+          "value": 0.4
+        },
+        {
+          "id": "a8",
+          "pts_ms": 8000,
+          "value": 0.4
+        },
+        {
+          "id": "a9",
+          "pts_ms": 9000,
+          "value": 0.4
+        }
+      ]
+    },
+    {
+      "source": "process",
+      "binding": "temperature",
+      "point": "TI-102",
+      "serial": "demo-led",
+      "version": "r1",
+      "unit": "degC",
+      "kind": "digital",
+      "truth": [
+        {
+          "id": "d0",
+          "pts_ms": 0,
+          "value": -3.2,
+          "raw": "-03.2"
+        },
+        {
+          "id": "d1",
+          "pts_ms": 2000,
+          "value": -3.2,
+          "raw": "-03.2"
+        },
+        {
+          "id": "d2",
+          "pts_ms": 4000,
+          "value": null,
+          "raw": null
+        },
+        {
+          "id": "d3",
+          "pts_ms": 6000,
+          "value": -3.2,
+          "raw": "-03.2"
+        },
+        {
+          "id": "d4",
+          "pts_ms": 8000,
+          "value": -3.2,
+          "raw": "-03.2"
+        }
+      ]
+    }
+  ]
+}

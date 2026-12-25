@@ -1,0 +1,26 @@
+kind: template
+id: station.watch
+version: 1.0.0
+title: 工艺区人员监控
+scenes: [personnel, spatial]
+parameters:
+  camera: {title: 摄像机引用, type: name}
+  zone: {title: 区域边界, type: polygon}
+  duration: {title: 逗留时间, type: integer, unit: ms, minimum: 0, maximum: 86400000, default: 5000}
+providers:
+  main: {capability: object.person.detect, contract: "1", labels: [person]}
+graph:
+  pipeline: {tracker: nvdcf}
+  sources:
+    - {id: view, ref: {$param: camera}}
+  models:
+    - {id: main, mode: primary}
+  nodes:
+    - {id: people, op: objects, model: main, labels: [person]}
+    - id: stay
+      op: behavior
+      behavior: {id: person.dwell, version: 1.0.0}
+      inputs: {subjects: people}
+      params: {polygon: {$param: zone}, threshold: {$param: duration}}
+  bindings:
+    - {id: loiter, source: view, code: V03a, root: stay, period_ms: 200, recover_hits: 2}

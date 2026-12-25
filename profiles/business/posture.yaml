@@ -1,0 +1,10 @@
+models:
+  - {id: pose, artifact: "@pose", mode: person, limit: 12, margin: 0.12}
+nodes:
+  - {id: fall_detected, op: fall, deps: [process], pose: pose, drop: 0.13, window_ms: 1300}
+  - {id: lying, op: fall, deps: [process], pose: pose, require_transition: false}
+  - {id: fence, op: climb, deps: [people], pose: pose, line: [[0.1, 0.48], [0.9, 0.48]], window_ms: 3500}
+bindings:
+  - {id: fall, code: X03a, source: gate, root: fall_detected, period_ms: 200, hits: 3, hold_ms: 400, recover_ms: 2000}
+  - {id: prone, code: X03b, source: gate, root: lying, period_ms: 200, hold_ms: 5000, recover_ms: 2000}
+  - {id: climb, code: X04, source: gate, root: fence, period_ms: 200, mode: pulse, cooldown_ms: 3000}

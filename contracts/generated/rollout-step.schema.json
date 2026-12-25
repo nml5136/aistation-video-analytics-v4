@@ -1,0 +1,33 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "advance",
+        "rollback",
+        "finalize"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "expected": {
+      "exclusiveMaximum": 9223372036854775808,
+      "minimum": 1,
+      "title": "Expected",
+      "type": "integer"
+    },
+    "reason": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "expected",
+    "action",
+    "reason"
+  ],
+  "title": "Step",
+  "type": "object"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "pose-s",
+  "version": "1.0.0",
+  "family": "simcc",
+  "source_sha": "9aeb635b83f86aea45cf45d85798f7eba1a162de8e0d721c44e54fe5eebaf47d",
+  "labels": [
+    "nose",
+    "left_eye",
+    "right_eye",
+    "left_ear",
+    "right_ear",
+    "left_shoulder",
+    "right_shoulder",
+    "left_elbow",
+    "right_elbow",
+    "left_wrist",
+    "right_wrist",
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+  ],
+  "license_ref": "RTMPose COCO17, verify training dataset and preprocessing",
+  "threshold": 0.3,
+  "nms": 0.5
+}

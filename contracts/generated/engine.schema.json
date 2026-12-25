@@ -1,0 +1,179 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "abi": {
+      "const": "ais-engine/1",
+      "title": "Abi",
+      "type": "string"
+    },
+    "batch": {
+      "maximum": 64,
+      "minimum": 1,
+      "title": "Batch",
+      "type": "integer"
+    },
+    "decoder": {
+      "title": "Decoder",
+      "type": "string"
+    },
+    "engine_sha": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Engine Sha",
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "yolox",
+        "yolo11",
+        "fcos",
+        "dfine",
+        "xyxy",
+        "imagenet",
+        "simcc",
+        "ctc"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "gpu": {
+      "title": "Gpu",
+      "type": "string"
+    },
+    "height": {
+      "maximum": 4096,
+      "minimum": 8,
+      "title": "Height",
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "input": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+      "title": "Input",
+      "type": "string"
+    },
+    "labels": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 2048,
+      "minItems": 1,
+      "title": "Labels",
+      "type": "array"
+    },
+    "license_ref": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "License Ref",
+      "type": "string"
+    },
+    "network_sha": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Network Sha",
+      "type": "string"
+    },
+    "nms": {
+      "default": 0.5,
+      "exclusiveMinimum": 0,
+      "maximum": 1.0,
+      "title": "Nms",
+      "type": "number"
+    },
+    "outputs": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+        "type": "string"
+      },
+      "title": "Outputs",
+      "type": "array"
+    },
+    "parity": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "title": "Parity",
+      "type": "object"
+    },
+    "precision": {
+      "enum": [
+        "fp16",
+        "fp32"
+      ],
+      "title": "Precision",
+      "type": "string"
+    },
+    "preprocess": {
+      "title": "Preprocess",
+      "type": "string"
+    },
+    "sm": {
+      "title": "Sm",
+      "type": "integer"
+    },
+    "source_sha": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Source Sha",
+      "type": "string"
+    },
+    "threshold": {
+      "default": 0.3,
+      "maximum": 1.0,
+      "minimum": 0.01,
+      "title": "Threshold",
+      "type": "number"
+    },
+    "trt": {
+      "title": "Trt",
+      "type": "string"
+    },
+    "version": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+      "title": "Version",
+      "type": "string"
+    },
+    "width": {
+      "maximum": 4096,
+      "minimum": 8,
+      "title": "Width",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "family",
+    "source_sha",
+    "labels",
+    "license_ref",
+    "abi",
+    "engine_sha",
+    "network_sha",
+    "input",
+    "outputs",
+    "width",
+    "height",
+    "batch",
+    "precision",
+    "preprocess",
+    "decoder",
+    "trt",
+    "gpu",
+    "sm",
+    "parity"
+  ],
+  "title": "Engine",
+  "type": "object"
+}

@@ -1,0 +1,7 @@
+template: {id: fixture.process-area, version: 1.0.0}
+graph: area
+values:
+  camera: bench
+  zone: [[0.5,0],[1,0],[1,1],[0.5,1]]
+providers:
+  main: {id: yolox-s, version: 1.0.0, capability: object.person.detect, contract: "1"}

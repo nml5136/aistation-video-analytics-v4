@@ -1,0 +1,2659 @@
+{
+  "binaries": {
+    "ais-extension": "774c2bd2579b9551f2222c5e4bf240ff12ddc35b9972b56b9dc1177195d7c208",
+    "ais-node": "593d27462402454e74c8ea95ffa1133abdf55b08f2dae485fbdbacd1d255f047",
+    "ais-replay": "b49be726bd3c876c6b6a85562264324e968de205834630cdf67891c4a4a3e535",
+    "libais_parsers.so": "833dd072c8953a44ab4219fe21bdefaee7ace0b279198a18a80742c9849180a4",
+    "plugins/hands.so": "26079a0188c847bcb0c2a04e449ea662a10577672f34f5f4dce62f07fd375c07",
+    "plugins/level.so": "dc53d59d479ac85eacc9a5e18176a2976fc682ce3975348318c65fc4922bc82f"
+  },
+  "boundaries": [
+    "A02 repackages existing weights",
+    "A03 uses synthetic locator and OCR fixtures",
+    "A04 calibrated synthetic level",
+    "A06 scripted landmarks",
+    "A08 composed fixture",
+    "A11 simulated VLM service",
+    "A15 no UI"
+  ],
+  "categories_overlap": {
+    "gpu": 22,
+    "live": 11,
+    "model": 13,
+    "portable": 161
+  },
+  "checks": {
+    "A01": {
+      "passed": true,
+      "scope": "ENGINEERING",
+      "tests": [
+        "test_named_behavior_and_model_binding",
+        "test_actual_hardware_canary_restore_and_missing_plugin"
+      ]
+    },
+    "A02": {
+      "passed": true,
+      "scope": "ENGINEERING",
+      "tests": [
+        "test_ppe_package_second_version_no_business_change",
+        "test_generic_export_variants_archive_and_deepstream"
+      ]
+    },
+    "A03": {
+      "passed": true,
+      "scope": "ENGINEERING",
+      "tests": [
+        "test_real_vehicle_ocr_and_subject_join[direct]",
+        "test_real_vehicle_ocr_and_subject_join[cascade]",
+        "test_real_vehicle_ocr_and_subject_join[ambiguous]",
+        "test_invalid_roi_dependencies[missing]",
+        "test_invalid_roi_dependencies[cycle]",
+        "test_invalid_roi_dependencies[non_detector]",
+        "test_invalid_roi_dependencies[target]",
+        "test_invalid_roi_dependencies[depth]"
+      ]
+    },
+    "A04": {
+      "passed": true,
+      "scope": "ENGINEERING",
+      "tests": [
+        "test_real_level_meter_extension"
+      ]
+    },
+    "A05": {
+      "passed": true,
+      "scope": "ENGINEERING",
+      "tests": [
+        "test_named_behavior_and_model_binding",
+        "test_dependency_guards_and_reactivation"
+      ]
+    },
+    "A06": {
+      "passed": true,
+      "scope": "ENGINEERING",
+      "tests": [
+        "test_track_plugin_state_and_gap"
+      ]
+    },
+    "A07": {
+      "passed": true,
+      "scope": "ENGINEERING",
+      "tests": [
+        "test_shared_points_native_scheduler",
+        "test_slow_alarm_must_use_consecutive_acquisitions"
+      ]
+    },
+    "A08": {
+      "passed": true,
+      "scope": "ENGINEERING",
+      "tests": [
+        "test_four_scenes_different_frequencies_and_identity",
+        "test_four_scene_real_plan_and_evidence",
+        "test_two_independent_cameras_and_background_correlation"
+      ]
+    },
+    "A09": {
+      "passed": true,
+      "scope": "ENGINEERING",
+      "tests": [
+        "test_ten_business_bindings_share_inference",
+        "test_registered_camera_instances_batched"
+      ]
+    },
+    "A10": {
+      "passed": true,
+      "scope": "ENGINEERING",
+      "tests": [
+        "test_fleet_template_pins_and_slot_replacement",
+        "test_fleet_api_publish_query_and_restore",
+        "test_http_release_groups",
+        "test_actual_hardware_canary_restore_and_missing_plugin",
+        "test_group_guard_and_rollback_after_restart",
+        "test_real_shadow_isolated",
+        "test_crash_after_node_acceptance_recovers_without_promotion"
+      ]
+    },
+    "A11": {
+      "passed": true,
+      "scope": "ENGINEERING",
+      "tests": [
+        "test_event_survives_reviewer_outage_five_frame_context_and_pins",
+        "test_fail_open_retry[timeout]",
+        "test_fail_open_retry[format]",
+        "test_fail_open_retry[extra]",
+        "test_fail_open_retry[service]"
+      ]
+    },
+    "A12": {
+      "passed": true,
+      "scope": "ENGINEERING",
+      "tests": [
+        "test_plugin_registration_and_drift",
+        "test_plugin_crash_and_timeout_do_not_block_other_rules[crash]",
+        "test_plugin_crash_and_timeout_do_not_block_other_rules[timeout]",
+        "test_plugin_crash_and_timeout_do_not_block_other_rules[bad-subject]",
+        "test_actual_hardware_canary_restore_and_missing_plugin"
+      ]
+    },
+    "A13": {
+      "passed": true,
+      "scope": "ENGINEERING",
+      "tests": [
+        "test_rtsp_disconnect_smart_record_and_hot_change",
+        "test_real_sensor_mix",
+        "test_unknown_cannot_open_or_recover[identity]",
+        "test_unknown_cannot_open_or_recover[unit]",
+        "test_unknown_cannot_open_or_recover[invalid]",
+        "test_unknown_cannot_open_or_recover[quality]",
+        "test_unknown_cannot_open_or_recover[expired]",
+        "test_unknown_cannot_open_or_recover[offline]",
+        "test_unknown_cannot_open_or_recover[session]",
+        "test_unknown_cannot_open_or_recover[switch]",
+        "test_unknown_cannot_open_or_recover[left]",
+        "test_live_reading_is_not_reused_after_offline_stop_or_new_revision"
+      ]
+    },
+    "A14": {
+      "passed": true,
+      "scope": "ENGINEERING",
+      "tests": [
+        "test_four_scene_real_plan_and_evidence",
+        "test_event_survives_reviewer_outage_five_frame_context_and_pins"
+      ]
+    },
+    "A15": {
+      "passed": true,
+      "scope": "BACKEND_ONLY",
+      "tests": [
+        "test_api_asset_lifecycle_and_schema_discovery"
+      ]
+    },
+    "A16": {
+      "delta_percent": {
+        "duration_s": 0.245,
+        "frames_per_s_including_start": -0.243,
+        "mean_batch": 0.0,
+        "p95_us": -1.743,
+        "sampled_cpu_s": -6.518,
+        "sampled_gpu_mib": -0.44,
+        "sampled_rss_mib": 0.014
+      },
+      "median": {
+        "candidate": {
+          "duration_s": 9.411,
+          "frames_per_s_including_start": 204.87,
+          "mean_batch": 7.869,
+          "p95_us": 29826,
+          "sampled_cpu_s": 10.47,
+          "sampled_gpu_mib": 905,
+          "sampled_rss_mib": 1450.01
+        },
+        "v4": {
+          "duration_s": 9.388,
+          "frames_per_s_including_start": 205.37,
+          "mean_batch": 7.869,
+          "p95_us": 30355,
+          "sampled_cpu_s": 11.2,
+          "sampled_gpu_mib": 909,
+          "sampled_rss_mib": 1449.81
+        }
+      },
+      "passed": true,
+      "scope": "PAIRED_REPLAY"
+    }
+  },
+  "live": {
+    "analysed": 4856,
+    "broken_requests": 0,
+    "clip_errors": 0,
+    "clip_requests": 40,
+    "clips": 40,
+    "codecs": {
+      "h264": 20,
+      "hevc": 20
+    },
+    "events": 2112,
+    "frames_after_drain": {
+      "local0": 607,
+      "local1": 607,
+      "local2": 607,
+      "local3": 607,
+      "local4": 607,
+      "local5": 607,
+      "local6": 607,
+      "local7": 607
+    },
+    "image_failures": 0,
+    "input_decoded": 24280,
+    "integrity": "ok",
+    "min_duration": 2.32,
+    "missing": 0,
+    "overload": 0,
+    "overload_by_source": {
+      "local0": 0,
+      "local1": 0,
+      "local2": 0,
+      "local3": 0,
+      "local4": 0,
+      "local5": 0,
+      "local6": 0,
+      "local7": 0
+    },
+    "p95_upper_us": 75000,
+    "pending_writes": 0,
+    "people_events": 2072,
+    "playable": 40,
+    "scheduled_images": 4856,
+    "seconds": 120,
+    "selected": 4856,
+    "selected_by_source": {
+      "local0": 607,
+      "local1": 607,
+      "local2": 607,
+      "local3": 607,
+      "local4": 607,
+      "local5": 607,
+      "local6": 607,
+      "local7": 607
+    },
+    "size": [
+      1920,
+      1080
+    ],
+    "state": "STOPPED"
+  },
+  "probe": {
+    "deepstream": "9.2.0",
+    "gpu": [
+      "NVIDIA GeForce RTX 3060"
+    ],
+    "node": "4.2",
+    "operators": [
+      "all",
+      "any",
+      "associate",
+      "attribute",
+      "climb",
+      "clusters",
+      "compare",
+      "conflict",
+      "count",
+      "cross",
+      "device",
+      "direction",
+      "extension",
+      "fall",
+      "gate",
+      "gesture",
+      "heartbeat",
+      "hold",
+      "inside",
+      "inspect",
+      "not",
+      "objects",
+      "occupancy",
+      "quality",
+      "reading",
+      "roi",
+      "sequence",
+      "state_is",
+      "stationary"
+    ],
+    "plugins": [
+      "nvurisrcbin",
+      "nvv4l2decoder",
+      "nvvideoconvert",
+      "nvstreammux",
+      "nvinfer",
+      "nvtracker",
+      "nvdspreprocess",
+      "nvdsanalytics",
+      "nvdsosd"
+    ]
+  },
+  "production_approval": false,
+  "results": {
+    "passed": 203
+  },
+  "seconds": 174.411,
+  "source_sha": "8c632f22b2a3cbee91c4a159f53b3adb286474d56147d9e1497bb2403844beaa",
+  "tests": [
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_named_behavior_and_model_binding",
+      "seconds": 0.05,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_template_rejects_invalid_dependencies[slot]",
+      "seconds": 0.016,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_template_rejects_invalid_dependencies[missing]",
+      "seconds": 0.01,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_template_rejects_invalid_dependencies[type]",
+      "seconds": 0.011,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_template_rejects_invalid_dependencies[parameter]",
+      "seconds": 0.01,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_template_rejects_invalid_dependencies[tamper]",
+      "seconds": 0.012,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_template_rejects_invalid_dependencies[taxonomy]",
+      "seconds": 0.011,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_template_rejects_invalid_dependencies[timestamp]",
+      "seconds": 0.01,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_catalog_immutable_retire_and_references",
+      "seconds": 0.011,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_adoption_keeps_existing_pins_and_prevents_raw_bypass",
+      "seconds": 0.01,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_shared_bank_requires_local_cross_namespace_import",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_production_asset_and_engine_approvals_remain_independent",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_named_ports_cannot_claim_different_type",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_dependency_guards_and_reactivation",
+      "seconds": 0.013,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_evidence_expansion_guard[deep]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_evidence_expansion_guard[diamond]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_catalog",
+      "name": "test_api_asset_lifecycle_and_schema_discovery",
+      "seconds": 0.104,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_immutable_plan",
+      "seconds": 0.003,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_canonical_footprint",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_pinned_engine",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[cycle]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[no_source]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[class]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[twice]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[danger]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[missing]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[box]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[threshold]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[not_scheduled]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[unused]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[gap]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[too_large]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[empty]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[primary]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[wrong_mode]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[file_record]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[outside]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_invalid_graph[undefined]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_wrong_tenant_and_uri",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_no_direct_smoking_release",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_same_model_different_business",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_calibration_gates[quad]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_calibration_gates[duplicate]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_calibration_gates[span]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_calibration_gates[order]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_calibration_gates[negative]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_calibration_gates[fraction]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_calibration_gates[unit]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_calibration_gates[source]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_calibration_gates[kind]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_calibration_gates[moved]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_release_report_cannot_drift",
+      "seconds": 0.003,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_revalidate_mutated_nested_binding",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_compiler",
+      "name": "test_live_tracker_slot_budget",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_control",
+      "name": "test_control_cas",
+      "seconds": 0.009,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_control",
+      "name": "test_point_immutability",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_control",
+      "name": "test_recovery_of_live_only",
+      "seconds": 0.011,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_control",
+      "name": "test_lost_response_and_offline_rollback",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_control",
+      "name": "test_credentials_separate_namespace",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_control",
+      "name": "test_live_reading_is_not_reused_after_offline_stop_or_new_revision",
+      "seconds": 0.003,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_control",
+      "name": "test_journal_offsets_and_scope",
+      "seconds": 0.004,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_control",
+      "name": "test_confinement",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_control",
+      "name": "test_control_api",
+      "seconds": 0.034,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_correlation",
+      "name": "test_order_recovery_consumer_offset_and_reactivation",
+      "seconds": 0.022,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_correlation",
+      "name": "test_continuity_required[expired]",
+      "seconds": 0.01,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_correlation",
+      "name": "test_continuity_required[stream]",
+      "seconds": 0.01,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_correlation",
+      "name": "test_continuity_required[new_session]",
+      "seconds": 0.011,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_correlation",
+      "name": "test_continuity_required[revision]",
+      "seconds": 0.012,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_correlation",
+      "name": "test_continuity_required[closed]",
+      "seconds": 0.01,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_correlation",
+      "name": "test_continuity_required[stop]",
+      "seconds": 0.01,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "live"
+      ],
+      "module": "tests.test_correlation",
+      "name": "test_two_independent_cameras_and_background_correlation",
+      "proof": {
+        "mode": "all",
+        "sources": 2,
+        "span_ms": 295,
+        "window_ms": 2000
+      },
+      "seconds": 2.274,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_correlation",
+      "name": "test_meter_threshold_and_incompatible_ports",
+      "seconds": 0.018,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_ctc",
+      "name": "test_real_ctc_field_pipeline",
+      "seconds": 2.953,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_extensions",
+      "name": "test_track_plugin_state_and_gap",
+      "seconds": 0.025,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_extensions",
+      "name": "test_plugin_registration_and_drift",
+      "seconds": 0.03,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_extensions",
+      "name": "test_plugin_crash_and_timeout_do_not_block_other_rules[crash]",
+      "seconds": 0.035,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_extensions",
+      "name": "test_plugin_crash_and_timeout_do_not_block_other_rules[timeout]",
+      "seconds": 0.068,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_extensions",
+      "name": "test_plugin_crash_and_timeout_do_not_block_other_rules[bad-subject]",
+      "seconds": 0.047,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_extensions",
+      "name": "test_real_level_meter_extension",
+      "proof": {
+        "calibration": "synthetic column",
+        "nvdec": true,
+        "sample_values": [
+          30.0,
+          30.0,
+          30.0,
+          30.0,
+          null,
+          75.0,
+          75.0,
+          75.0,
+          75.0,
+          75.0
+        ]
+      },
+      "seconds": 0.626,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_real_sensor_mix",
+      "seconds": 0.586,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_real_dual_codec_batch",
+      "seconds": 3.921,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_real_multirate_person_inference",
+      "seconds": 3.013,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_real_private_rpc",
+      "seconds": 0.937,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "live"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_rtsp_disconnect_smart_record_and_hot_change",
+      "seconds": 10.061,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "live"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_lease_expiry_and_source_ownership",
+      "seconds": 5.97,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_real_registered_analog_rejects_wrong_reference",
+      "seconds": 0.975,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "live"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_stop_during_record_never_acknowledges_unfinished_clip",
+      "seconds": 3.081,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "live"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_bad_physical_replacement_restores_live_graph",
+      "seconds": 7.446,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "live"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_live_graph_recovered_across_private_process_restart",
+      "seconds": 2.047,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "live"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_worker_shutdown_drains_independent_recording_graphs",
+      "seconds": 5.733,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_documented_cli_workflow",
+      "seconds": 5.905,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "live"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_adaptive_mux_preserves_nvdcf_graph_on_camera_changes",
+      "seconds": 4.407,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "live"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_new_camera_without_video_rejected_while_original_keeps_running",
+      "seconds": 6.699,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_hardware",
+      "name": "test_combined_meter_and_gate_share_pipeline_without_cross_inference",
+      "seconds": 10.231,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "model"
+      ],
+      "module": "tests.test_model_import",
+      "name": "test_invalid_detector_not_registered[score]",
+      "seconds": 0.004,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "model"
+      ],
+      "module": "tests.test_model_import",
+      "name": "test_invalid_detector_not_registered[label]",
+      "seconds": 0.003,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "model"
+      ],
+      "module": "tests.test_model_import",
+      "name": "test_invalid_detector_not_registered[sha]",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu",
+        "model"
+      ],
+      "module": "tests.test_model_import",
+      "name": "test_generic_export_variants_archive_and_deepstream",
+      "seconds": 5.689,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_four_scenes_different_frequencies_and_identity",
+      "seconds": 0.026,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_unknown_cannot_open_or_recover[identity]",
+      "seconds": 0.027,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_unknown_cannot_open_or_recover[unit]",
+      "seconds": 0.023,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_unknown_cannot_open_or_recover[invalid]",
+      "seconds": 0.02,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_unknown_cannot_open_or_recover[quality]",
+      "seconds": 0.03,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_unknown_cannot_open_or_recover[expired]",
+      "seconds": 0.026,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_unknown_cannot_open_or_recover[offline]",
+      "seconds": 0.016,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_unknown_cannot_open_or_recover[session]",
+      "seconds": 0.02,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_unknown_cannot_open_or_recover[switch]",
+      "seconds": 0.025,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_unknown_cannot_open_or_recover[left]",
+      "seconds": 0.026,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_rate_uses_sample_time_and_never_differences_invalid",
+      "seconds": 0.016,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_slow_alarm_must_use_consecutive_acquisitions",
+      "seconds": 0.035,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_new_session_observes_first_due_sample",
+      "seconds": 0.01,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_bad_join_refused[unit]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_bad_join_refused[reverse]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_bad_join_refused[type]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_bad_join_refused[source]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_bad_join_refused[double]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_roi_parent_and_budget",
+      "seconds": 0.014,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_invalid_roi_dependencies[missing]",
+      "seconds": 0.004,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_invalid_roi_dependencies[cycle]",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_invalid_roi_dependencies[non_detector]",
+      "seconds": 0.003,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_invalid_roi_dependencies[target]",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_invalid_roi_dependencies[depth]",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_observations",
+      "name": "test_shared_points_native_scheduler",
+      "seconds": 0.571,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "model"
+      ],
+      "module": "tests.test_pack",
+      "name": "test_pinned_model_projection[yolox-s]",
+      "seconds": 1.269,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "model"
+      ],
+      "module": "tests.test_pack",
+      "name": "test_pinned_model_projection[dfine-n]",
+      "seconds": 0.319,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "model"
+      ],
+      "module": "tests.test_pack",
+      "name": "test_pinned_model_projection[yolo11n]",
+      "seconds": 0.226,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "model"
+      ],
+      "module": "tests.test_pack",
+      "name": "test_pinned_model_projection[ppe-helmet-workwear-v1]",
+      "seconds": 6.21,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "model"
+      ],
+      "module": "tests.test_pack",
+      "name": "test_pinned_model_projection[phone-detect-v1]",
+      "seconds": 6.319,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "model"
+      ],
+      "module": "tests.test_pack",
+      "name": "test_pinned_model_projection[pose-s]",
+      "seconds": 0.188,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "model"
+      ],
+      "module": "tests.test_pack",
+      "name": "test_pinned_model_projection[smoking-cls-v1]",
+      "seconds": 0.367,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "model"
+      ],
+      "module": "tests.test_pack",
+      "name": "test_family_mismatch",
+      "seconds": 0.302,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_posture",
+      "name": "test_hand_object_stays_on_same_actor[smoking-cigarette]",
+      "seconds": 0.044,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_posture",
+      "name": "test_hand_object_stays_on_same_actor[phone-cell_phone]",
+      "seconds": 0.089,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_posture",
+      "name": "test_fall_needs_visible_transition",
+      "seconds": 0.059,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_posture",
+      "name": "test_climb_has_a_finite_fence_and_visible_hands",
+      "seconds": 0.044,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_presets",
+      "name": "test_composition_and_ambiguity",
+      "seconds": 0.027,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_presets",
+      "name": "test_all_business_templates",
+      "seconds": 0.015,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_presets",
+      "name": "test_sequence_requires_new_person_and_persistent_departure",
+      "seconds": 0.041,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_presets",
+      "name": "test_session_boundary_interrupts_track_incident",
+      "seconds": 0.012,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_presets",
+      "name": "test_hold_does_not_bridge_missing_subject",
+      "seconds": 0.02,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_presets",
+      "name": "test_fleet_uses_one_placement_and_stable_binding_identity",
+      "seconds": 0.021,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_presets",
+      "name": "test_fleet_keeps_instrument_rates_and_camera_scope",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_presets",
+      "name": "test_fleet_rejects_incompatible_camera_definitions",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu",
+        "live"
+      ],
+      "module": "tests.test_release_http",
+      "name": "test_http_release_groups",
+      "proof": {
+        "changed_only": [
+          "east.loiter"
+        ],
+        "first_group": {
+          "south": "dfine-n",
+          "yard": "yolox-s",
+          "yard_continuous": true
+        },
+        "history": [
+          "READY",
+          "APPLYING",
+          "APPLYING",
+          "OBSERVING",
+          "APPLYING",
+          "APPLYING",
+          "OBSERVING",
+          "COMPLETE",
+          "ROLLING_BACK",
+          "ROLLING_BACK",
+          "ROLLING_BACK",
+          "ROLLED_BACK"
+        ],
+        "preserved": [
+          "west.loiter"
+        ],
+        "production_approval": false,
+        "rtsp": 3,
+        "second_group": {
+          "batched": {
+            "1": 4,
+            "2": 4
+          },
+          "members": 2,
+          "yard": "dfine-n"
+        },
+        "south_restored": {
+          "family": "yolox-s",
+          "frames": {
+            "view": 6
+          },
+          "revision": 3
+        },
+        "status": "ROLLED_BACK",
+        "synthetic": true,
+        "transport": "HTTP loopback",
+        "version": "4.2.0",
+        "yard_restored": {
+          "family": "yolox-s",
+          "frames": {
+            "east": 6,
+            "west": 6
+          },
+          "revision": 4
+        }
+      },
+      "seconds": 11.037,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_review_policy",
+      "name": "test_policy_routes_by_facts[settings0-True]",
+      "seconds": 0.022,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_review_policy",
+      "name": "test_policy_routes_by_facts[settings1-False]",
+      "seconds": 0.015,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_review_policy",
+      "name": "test_policy_routes_by_facts[settings2-True]",
+      "seconds": 0.016,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_review_policy",
+      "name": "test_policy_routes_by_facts[settings3-True]",
+      "seconds": 0.017,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_review_policy",
+      "name": "test_policy_routes_by_facts[settings4-False]",
+      "seconds": 0.018,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_review_policy",
+      "name": "test_policy_routes_by_facts[settings5-False]",
+      "seconds": 0.026,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_review_policy",
+      "name": "test_explicit_conflict_three_states",
+      "seconds": 0.027,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_review_policy",
+      "name": "test_event_survives_reviewer_outage_five_frame_context_and_pins",
+      "proof": {
+        "original_unchanged": true,
+        "queued_while_offline": true,
+        "relative_ms": [
+          -1000,
+          -500,
+          0,
+          500,
+          1000
+        ],
+        "reviewer": "httpx.MockTransport",
+        "verdict": "REJECTED"
+      },
+      "seconds": 0.959,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_reviews",
+      "name": "test_structured_only",
+      "seconds": 0.012,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_reviews",
+      "name": "test_fail_open_retry[timeout]",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_reviews",
+      "name": "test_fail_open_retry[format]",
+      "seconds": 0.005,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_reviews",
+      "name": "test_fail_open_retry[extra]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_reviews",
+      "name": "test_fail_open_retry[service]",
+      "seconds": 0.005,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_reviews",
+      "name": "test_competing_worker_no_duplicate",
+      "seconds": 0.003,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_reviews",
+      "name": "test_no_remote_plain_http",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rollout",
+      "name": "test_group_guard_and_rollback_after_restart",
+      "seconds": 0.037,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rollout",
+      "name": "test_canary_auto_rollback_and_guard_against_foreign_changes",
+      "seconds": 0.025,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rollout",
+      "name": "test_rollback_never_overwrites_newer_graph",
+      "seconds": 0.023,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rollout",
+      "name": "test_crash_after_node_acceptance_recovers_without_promotion",
+      "seconds": 0.026,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rollout",
+      "name": "test_failed_canary_not_redeployed_by_lease_reconciler",
+      "seconds": 0.026,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rollout",
+      "name": "test_rollback_guard_pins_and_explicit_close",
+      "seconds": 0.042,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rollout",
+      "name": "test_watchdog_rolls_back_unhealthy_without_promotion[source]",
+      "seconds": 0.026,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rollout",
+      "name": "test_watchdog_rolls_back_unhealthy_without_promotion[failed]",
+      "seconds": 0.025,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rollout",
+      "name": "test_watchdog_rolls_back_unhealthy_without_promotion[latency]",
+      "seconds": 0.025,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rollout",
+      "name": "test_watchdog_rolls_back_unhealthy_without_promotion[drops]",
+      "seconds": 0.025,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rollout",
+      "name": "test_watchdog_rolls_back_unhealthy_without_promotion[offline]",
+      "seconds": 0.026,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rollout",
+      "name": "test_watchdog_rolls_back_unhealthy_without_promotion[plugin]",
+      "seconds": 0.025,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu",
+        "live"
+      ],
+      "module": "tests.test_rollout",
+      "name": "test_actual_hardware_canary_restore_and_missing_plugin",
+      "proof": {
+        "after": {
+          "capability": "object.person.detect",
+          "contract": "1",
+          "id": "dfine-n",
+          "variant": "default",
+          "version": "1.0.0"
+        },
+        "bad_plugin_rejected": true,
+        "before": {
+          "capability": "object.person.detect",
+          "contract": "1",
+          "id": "yolox-s",
+          "variant": "default",
+          "version": "1.0.0"
+        },
+        "impact": "REBUILD",
+        "manual": "ROLLED_BACK",
+        "restored_revision": 5,
+        "supervised": "ROLLED_BACK"
+      },
+      "seconds": 7.537,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_v01_tracking_dedup_and_gap",
+      "seconds": 0.027,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_exclusion_and_actors",
+      "seconds": 0.017,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_v02_finite_segment[0.83-0]",
+      "seconds": 0.016,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_v02_finite_segment[0.77-2]",
+      "seconds": 0.013,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_v02_finite_segment[0.8-2]",
+      "seconds": 0.024,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_v02_reverse_dedup_and_rearm",
+      "seconds": 0.014,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_direction_wrap",
+      "seconds": 0.014,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_v03_crowd_and_repeated_id",
+      "seconds": 0.019,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_v04_no_false_absence",
+      "seconds": 0.02,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_quality_reasons",
+      "seconds": 0.017,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_ppe_shared_head_conflict_and_recovery",
+      "seconds": 0.02,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_spatial_smoke_fire_independent",
+      "seconds": 0.024,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_mixed_bindings_period_and_gaps",
+      "seconds": 0.064,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_composite_by_track",
+      "seconds": 0.026,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_stale_only_recovers_with_fresh_measurement",
+      "seconds": 0.014,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_unconfirmed_tracker_is_not_empty",
+      "seconds": 0.025,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_rules",
+      "name": "test_lamp_blink_requires_repeated_pattern_and_valid_sampling",
+      "seconds": 0.051,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_scoring",
+      "name": "test_general_time_assignment_matches_exhaustive",
+      "seconds": 0.003,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_scoring",
+      "name": "test_duplicate_events_are_not_retries",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_scoring",
+      "name": "test_unreadable_values_and_wrong_field_are_hard_failures",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_template_fleet",
+      "name": "test_fleet_template_pins_and_slot_replacement",
+      "seconds": 0.028,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_template_fleet",
+      "name": "test_fleet_template_rejects_mixed_and_conflicting_members",
+      "seconds": 0.017,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "portable"
+      ],
+      "module": "tests.test_template_fleet",
+      "name": "test_fleet_api_publish_query_and_restore",
+      "seconds": 0.065,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_template_fleet",
+      "name": "test_registered_camera_instances_batched",
+      "proof": {
+        "batches": {
+          "1": 119,
+          "2": 241
+        },
+        "frames": {
+          "east": 360,
+          "west": 241
+        },
+        "images": {
+          "main": 601
+        },
+        "independent_templates": 2,
+        "shared_placements": 1
+      },
+      "seconds": 7.154,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_upgrade_gpu",
+      "name": "test_four_scene_real_plan_and_evidence",
+      "proof": {
+        "assets": [
+          {
+            "digest": "854066cd2de13ed7a8f721fd007fbbb6c6d5e0aad43c544416378a98e3ca50d1",
+            "id": "person.dwell",
+            "kind": "behavior",
+            "version": "1.0.0"
+          },
+          {
+            "digest": "e2b00391c8d916f06c1f5a79bc4d12bc3e86e6a1905c5e0db9978e4b29932da4",
+            "id": "yolox-s",
+            "kind": "model",
+            "version": "1.0.0"
+          },
+          {
+            "digest": "6158585bc3c10a9b1b88b9ac36b97b2b4bf909887371cb156be1d74814181569",
+            "id": "gauge.blue-column",
+            "kind": "plugin",
+            "version": "1.0.0"
+          },
+          {
+            "digest": "0654b934c64a02f740790eb8f748a5474b486c28a82a9640fe59dba6699e2f94",
+            "id": "meter.review",
+            "kind": "prompt",
+            "version": "1.0.0"
+          },
+          {
+            "digest": "0e6ca207da260dff36ef55f905ab8f49d0601aaf08bd57d0684597431c288280",
+            "id": "meter.exception",
+            "kind": "review",
+            "version": "1.0.0"
+          },
+          {
+            "digest": "a34cf1ce9b9347807c09dc357441146d95a34e48dd156c92aefaa7b37c1f4f8b",
+            "id": "fixture.process-area",
+            "kind": "template",
+            "version": "1.0.0"
+          },
+          {
+            "digest": "b77ea50784364c6dcc3e3db2a15ed0878000475cb84a64e646b228577d49c796",
+            "id": "station-vision",
+            "kind": "vlm",
+            "version": "1.0.0"
+          }
+        ],
+        "clip_sha": "96c436d91b7461243e5cbce95709efec8439c5745c41aac46faf02a99fa93a3b",
+        "decoded": 100,
+        "dropped": 0,
+        "events": 43,
+        "first_conditions": [
+          {
+            "age_ms": 200,
+            "angle": 0.4980620155038764,
+            "axis": [
+              [
+                0.5,
+                0.5
+              ],
+              [
+                0.8420338778751523,
+                0.5010371681244242
+              ]
+            ],
+            "calibration": "bench1",
+            "comparison": {
+              "metric": "value",
+              "relation": "gt",
+              "result": 0.8088544358311801,
+              "threshold": 0.65
+            },
+            "needle": 0.9367088607594937,
+            "point": "PI-101",
+            "previous_pts": 0,
+            "previous_value": 0.8088544358311801,
+            "quality": "GOOD",
+            "registration": {
+              "anchors": 0,
+              "dx": 0,
+              "dy": 0,
+              "score": 1.0
+            },
+            "rim": 1.0,
+            "runner_up": 0.02531645569620253,
+            "sample_pts": 1000,
+            "type": "analog",
+            "unit": "MPa",
+            "valid": true,
+            "value": 0.8088544358311801
+          },
+          {
+            "age_ms": 200,
+            "brightness": 196.0,
+            "calibration": "bench1",
+            "point": "HL-103",
+            "quality": "GOOD",
+            "registration": {
+              "anchors": 0,
+              "dx": 0,
+              "dy": 0,
+              "score": 1.0
+            },
+            "sample_pts": 1000,
+            "state": "GREEN",
+            "type": "lamp",
+            "unit": "",
+            "valid": true
+          },
+          {
+            "age_ms": 200,
+            "calibration": "bench1",
+            "comparison": {
+              "metric": "value",
+              "relation": "gt",
+              "result": 75.0,
+              "threshold": 50.0
+            },
+            "plugin": "6158585bc3c10a9b1b88b9ac36b97b2b4bf909887371cb156be1d74814181569",
+            "point": "LI-201",
+            "previous_pts": 0,
+            "previous_value": 75.0,
+            "quality": "GOOD",
+            "registration": {
+              "anchors": 0,
+              "dx": 0,
+              "dy": 0,
+              "score": 1.0
+            },
+            "sample_pts": 1000,
+            "type": "extension",
+            "unit": "%",
+            "valid": true,
+            "value": 75.0
+          }
+        ],
+        "frames": 60,
+        "joint_alerts": 1,
+        "joint_open_pts_ms": [
+          1200
+        ],
+        "method": "Test-only composite of synthetic calibrated targets and SDK street clip. VLM service offline.",
+        "models": [
+          {
+            "artifact": "07e016984f295f57d2bdf73dd532a1a35246e9bd71faa89bacc6e017ab4bef92",
+            "canonical_labels": null,
+            "engine": {
+              "engine_sha": "67b61b7a172879d6b5b296a34b0292d4cc7976c5b36c7bba7e3a74c111f0c41e",
+              "family": "yolox",
+              "gpu": "NVIDIA GeForce RTX 3060",
+              "id": "yolox-s",
+              "precision": "fp16",
+              "source_sha": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+              "trt": "10.16.0",
+              "version": "1.0.0"
+            },
+            "placement": "main",
+            "provider": {
+              "capability": "object.person.detect",
+              "contract": "1",
+              "id": "yolox-s",
+              "variant": "default",
+              "version": "1.0.0"
+            }
+          }
+        ],
+        "nvdec": true,
+        "nvinfer_images": {
+          "main": 50
+        },
+        "plan_sha": "d8a05acba40d8b98644262a053c8bc192ee785c612be48c472cfa3e3d179af8c",
+        "plugin_calls": {
+          "6158585bc3c10a9b1b88b9ac36b97b2b4bf909887371cb156be1d74814181569": {
+            "calls": 10,
+            "failures": 0,
+            "skipped": 0
+          }
+        },
+        "points": {
+          "HL-103": {
+            "digest": "c2863e9512fffe6df5c4f41cfc8abc6da2502ec30c4ff673c80182cdde51cedc",
+            "version": "bench1"
+          },
+          "LI-201": {
+            "digest": "14dbfb75bdcc9ab2a03deac2147cb0b5636516386a12f1e7dd922d1fa2bdc0b6",
+            "version": "bench1"
+          },
+          "PI-101": {
+            "digest": "9ead34439bd2a76b83e1e0f0e6059ece276e077e79a0f7ea9fb77af00e374413",
+            "version": "bench1"
+          }
+        },
+        "production_approval": false,
+        "review_status": "READY",
+        "steps": [
+          "reading",
+          "device",
+          "reading",
+          "objects",
+          "inside",
+          "hold",
+          "compare",
+          "state_is",
+          "compare",
+          "gate"
+        ]
+      },
+      "seconds": 1.954,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_upgrade_gpu",
+      "name": "test_real_shadow_isolated",
+      "proof": {
+        "baseline": {
+          "elapsed_s": 1.4574,
+          "events": {
+            "presence/OPEN": 2,
+            "presence/RECOVER": 2
+          },
+          "frames": {
+            "A": 144
+          },
+          "inference": {
+            "main": 144
+          },
+          "models": {
+            "main": "07e016984f295f57d2bdf73dd532a1a35246e9bd71faa89bacc6e017ab4bef92"
+          },
+          "p95_us": 145545,
+          "score": null,
+          "sha256": "0481cd6c41001a37fc6ce3d13fd18b6b65dda09062656517b556d07ea2ff8929"
+        },
+        "candidate": {
+          "elapsed_s": 1.4666,
+          "events": {
+            "presence/OPEN": 5,
+            "presence/RECOVER": 5
+          },
+          "frames": {
+            "A": 144
+          },
+          "inference": {
+            "main": 144
+          },
+          "models": {
+            "main": "644c687807ab131968654688a9414dabfcdbbdc3e45a5cbceb59c7121a6f38c3"
+          },
+          "p95_us": 142181,
+          "score": null,
+          "sha256": "28a39d85df3600a21a5899aa7fc0dd977ba683488002e12151b78a90c5ba0e0a"
+        },
+        "clips": {
+          "A": "c530a31497d2a3e02b6471f1cfde033f2197a01fee4a8206c89bedbab0ba103a"
+        },
+        "event_delta": {
+          "presence/OPEN": 3,
+          "presence/RECOVER": 3
+        },
+        "method": "isolated sequential test replays",
+        "placement": "main",
+        "production_approval": false,
+        "truth_sha": null
+      },
+      "seconds": 3.061,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_upgrade_gpu",
+      "name": "test_ten_business_bindings_share_inference",
+      "proof": {
+        "bindings": 10,
+        "evaluated": 1440,
+        "frames": 144,
+        "nvdec": true,
+        "nvinfer_images": {
+          "main": 144
+        }
+      },
+      "seconds": 1.499,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu",
+        "model"
+      ],
+      "module": "tests.test_upgrade_gpu",
+      "name": "test_ppe_package_second_version_no_business_change",
+      "proof": {
+        "after": "1.0.1",
+        "before": "1.0.0",
+        "same_weights": true,
+        "shadow": {
+          "baseline": {
+            "elapsed_s": 2.6732,
+            "events": {},
+            "frames": {
+              "A": 144
+            },
+            "inference": {
+              "main": 144,
+              "ppe": 144
+            },
+            "models": {
+              "main": "07e016984f295f57d2bdf73dd532a1a35246e9bd71faa89bacc6e017ab4bef92",
+              "ppe": "4ee25b7f92e60ddb2a6ec6f3e16a2a350f2affc109fa4481b7c95974b73f3040"
+            },
+            "p95_us": 197231,
+            "score": null,
+            "sha256": "49db9c8b370e61f7c561a0ca052aefa8ac1be87db0a40865d7c413e55527e0b8"
+          },
+          "candidate": {
+            "elapsed_s": 2.6654,
+            "events": {},
+            "frames": {
+              "A": 144
+            },
+            "inference": {
+              "main": 144,
+              "ppe": 144
+            },
+            "models": {
+              "main": "07e016984f295f57d2bdf73dd532a1a35246e9bd71faa89bacc6e017ab4bef92",
+              "ppe": "a2d2b16bbf75fe635ae95d940cdb7c7109a2c3da6a7dab01d868a84c635ab318"
+            },
+            "p95_us": 190153,
+            "score": null,
+            "sha256": "d861aa7b41f0aa4b7e6f49d154aa899b44b0c1458d5821189df3bbc5819d384a"
+          },
+          "clips": {
+            "A": "c530a31497d2a3e02b6471f1cfde033f2197a01fee4a8206c89bedbab0ba103a"
+          },
+          "event_delta": {},
+          "method": "isolated sequential test replays",
+          "placement": "ppe",
+          "production_approval": false,
+          "truth_sha": null
+        },
+        "source_sha": "5915e75b35664fc70ff020403ac5a80381c5b768a1055398d39586bd1b8fbe72",
+        "warmup_batches": [
+          1,
+          2
+        ]
+      },
+      "seconds": 24.096,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_upgrade_gpu",
+      "name": "test_real_vehicle_ocr_and_subject_join[direct]",
+      "proof": {
+        "frames": 144,
+        "models": {
+          "plate": {
+            "ambiguous": 0,
+            "batches": 179,
+            "crops": 559,
+            "empty": 2,
+            "over_limit": 0
+          }
+        },
+        "route": "direct",
+        "trained_plate_recognition": false
+      },
+      "seconds": 3.655,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_upgrade_gpu",
+      "name": "test_real_vehicle_ocr_and_subject_join[cascade]",
+      "proof": {
+        "frames": 144,
+        "models": {
+          "locator": {
+            "ambiguous": 0,
+            "batches": 179,
+            "crops": 559,
+            "empty": 2,
+            "over_limit": 0
+          },
+          "plate": {
+            "ambiguous": 0,
+            "batches": 179,
+            "crops": 559,
+            "empty": 2,
+            "over_limit": 0
+          }
+        },
+        "route": "cascade",
+        "trained_plate_recognition": false
+      },
+      "seconds": 5.987,
+      "status": "passed"
+    },
+    {
+      "categories": [
+        "gpu"
+      ],
+      "module": "tests.test_upgrade_gpu",
+      "name": "test_real_vehicle_ocr_and_subject_join[ambiguous]",
+      "proof": {
+        "frames": 144,
+        "models": {
+          "locator": {
+            "ambiguous": 0,
+            "batches": 179,
+            "crops": 559,
+            "empty": 2,
+            "over_limit": 0
+          },
+          "plate": {
+            "ambiguous": 559,
+            "batches": 0,
+            "crops": 0,
+            "empty": 144,
+            "over_limit": 0
+          }
+        },
+        "route": "ambiguous",
+        "trained_plate_recognition": false
+      },
+      "seconds": 5.966,
+      "status": "passed"
+    }
+  ],
+  "total": 203,
+  "version": "4.2.0"
+}

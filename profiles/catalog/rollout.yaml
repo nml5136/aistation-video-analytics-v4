@@ -1,0 +1,11 @@
+id: watch-upgrade-v1
+placement: main
+provider: {id: dfine-n, version: 1.0.0, capability: object.person.detect, contract: "1"}
+groups:
+  - [{graph: watch, expected: 1}]
+  - [{graph: west, expected: 1}]
+min_frames_per_source: 20
+observe_ms: 10000
+readiness_timeout_ms: 90000
+max_drops: 0
+max_p95_ms: 300

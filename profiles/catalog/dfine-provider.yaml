@@ -1,0 +1,5 @@
+id: dfine-n
+version: 1.0.0
+capability: object.person.detect
+contract: "1"
+variant: default

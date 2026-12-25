@@ -1,0 +1,4 @@
+#pragma once
+namespace ais {
+inline constexpr const char *storage_sql=R"sql(@STORE_SQL@)sql";
+}

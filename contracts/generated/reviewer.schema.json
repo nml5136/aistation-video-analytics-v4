@@ -1,0 +1,84 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "accept_unversioned": {
+      "default": true,
+      "title": "Accept Unversioned",
+      "type": "boolean"
+    },
+    "endpoint": {
+      "title": "Endpoint",
+      "type": "string"
+    },
+    "max_age_s": {
+      "default": 300,
+      "maximum": 86400,
+      "minimum": 10,
+      "title": "Max Age S",
+      "type": "integer"
+    },
+    "max_attempts": {
+      "default": 3,
+      "maximum": 6,
+      "minimum": 1,
+      "title": "Max Attempts",
+      "type": "integer"
+    },
+    "max_inflight": {
+      "default": 1,
+      "maximum": 32,
+      "minimum": 1,
+      "title": "Max Inflight",
+      "type": "integer"
+    },
+    "model": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Model",
+      "type": "string"
+    },
+    "model_version": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Version"
+    },
+    "provider": {
+      "default": "default",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+      "title": "Provider",
+      "type": "string"
+    },
+    "tenant": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+      "title": "Tenant",
+      "type": "string"
+    },
+    "test": {
+      "title": "Test",
+      "type": "boolean"
+    },
+    "timeout_s": {
+      "default": 15,
+      "maximum": 90,
+      "minimum": 1,
+      "title": "Timeout S",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "tenant",
+    "test",
+    "endpoint",
+    "model"
+  ],
+  "title": "Config",
+  "type": "object"
+}

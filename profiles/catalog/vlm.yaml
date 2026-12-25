@@ -1,0 +1,6 @@
+kind: vlm
+id: station-vision
+version: 1.0.0
+title: 场站本地视觉服务
+provider: local-vision
+model: station-vision-production
